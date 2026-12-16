@@ -19,3 +19,9 @@
 | Worker Python offline | Implementado e testado localmente com fixture |
 | Busca externa, fila durável, egress/pinning reais | Não implementado; não habilitar |
 | MCP e Central Coruja | Propostos; sem integração |
+
+## Surface v1.1 — 16/12/2026
+- 51 testes Python aprovados (28 anteriores + 16 modelo/adapter + 7 HTTP local). 21 testes Node aprovados (14 anteriores + 7 Surface). O script de smoke verificou 104 links, âncoras, endpoints e comportamentos HTTP antes de falhar na abertura do Chromium; não somar indiscriminadamente verificações que podem se sobrepor.
+- Chromium não possui binário executável no ambiente atual. A parte de renderização, desktop/mobile, navegação e exportação pela interface em navegador não foi executada. Script atualizado para reexecução futura.
+- PNCP: primeira solicitação com tamanho 5 retornou HTTP 400 (mínimo 10). Corrigida para 10, consulta pública de Goiânia, 01/12/2026, modalidade 8, página 1 retornou HTTP 200, 15 registros informados, 10 recebidos. Resposta de 22.653 bytes, SHA-256 644fd485e216329baa9582f736518907e31737794dc66d91a47ae21d1f4ae23e. O adaptador operador Python executou a mesma consulta e retornou 10 registros com o mesmo hash. O snapshot mantém somente metadados mínimos dos 10 resultados; resposta bruta não foi incluída na árvore pública. Consulta, hash e limites estão no registry e snapshot.
+- NÃO VALIDADO: exaustividade, autenticidade material de cada documento, regularidade/execução de compras, conectores externos restantes, serviço público dinâmico, QA visual em navegador, desempenho comercial.

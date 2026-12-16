@@ -30,3 +30,19 @@ O terceiro script verifica links e endpoints locais e, se Chromium e Playwright 
 - Não coletar dados pessoais; não publicar materiais privados; não conceder acesso ao motor ou log interno.
 - Nenhuma conclusão factual automática emitida sem evidência. Fixture explicitamente sintética.
 - Sem dependências remotas para renderização. Sem serviços pagos autorizados nesta fase.
+
+## Surface v1.1 — catálogo e API única
+
+Abra `surface.html` pelo preview local ou servidor estático. O painel usa a mesma lista de metadados, 15 fontes documentadas e uma amostra de 10 identificadores PNCP de uma consulta real (15 informados, primeira página). O catálogo não é uma lista de conectores ativos.
+
+- Gateway local: `GET /surface/v1/query?resource=apis&q=PNCP`; recursos `apis`, `evidence`, `procurements`; filtros `q, scope, topic, state, source` e paginação. Índice SQLite em memória, materializado a partir do JSON público.
+- `api/surface/registry.json`: registro de APIs com origem, documentação, acesso e limitações.
+- `api/surface/snapshot.json`: resultado reduzido, sem dados brutos ou credenciais.
+- `api/surface/openapi-local.json`: contrato dinâmico **local**; não confundir com OpenAPI da hospedagem estática.
+- No GitHub Pages, sem runtime, os filtros operam no navegador e exportam JSON. A API dinâmica exige backend próprio.
+- Adaptador PNCP: a recuperação por operador usa `python -m worker.pncp` com parâmetros explícitos, endpoint fixo, TLS verificado, janela de até 7 dias, primeira página de 10, sem redirects, tamanho limitado e arquivo bruto fora da árvore pública. O gateway não dispara requisições externas. Exemplo:
+```bash
+python -m worker.pncp --start 2026-12-01 --end 2026-12-01 --uf GO --municipality 5208707 --modality 8 --output /tmp/pncp-resposta-nova.json
+python -m worker.preview --port 8765 --pncp-json /tmp/pncp-resposta-nova.json
+```
+- O importador não publica automaticamente. Resultados importados não provam execução ou regularidade. Preservar a separação entre prova de resposta, integridade, validação substantiva e autorização de publicação.

@@ -5,6 +5,11 @@
       "date": "2026-12-16",
       "version": "1.0.0-dev",
       "description": "Criação proposta da bancada local, catálogo e camada estruturada. Sem deploy."
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.1.0-dev",
+      "description": "Surface: catálogo de integrações, painel com gráficos de metadados, filtro estático e gateway SQLite local, adaptador PNCP de importação. Sem publicação remota."
     }
   ]
 }

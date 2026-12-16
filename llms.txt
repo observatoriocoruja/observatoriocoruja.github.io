@@ -9,3 +9,9 @@
 - [Contrato de dados](api/v1/openapi.json): leitura dos recursos estáticos.
 - [Correções](api/v1/corrections.json): alterações editoriais registradas.
 Use as fontes primárias e preserve seus limites. O exemplo sintético não é evidência de acesso remoto. Nenhum acesso ao acervo privado é concedido por estes arquivos.
+
+## Surface
+- [Painel e banco de APIs](surface.html)
+- [Catálogo de integrações](api/surface/registry.json)
+- [Índice reduzido](api/surface/snapshot.json): filtros locais sobre metadados.
+- [Contrato de gateway local](api/surface/openapi-local.json): endpoint de desenvolvimento, sem endereço remoto publicado.

@@ -1,6 +1,6 @@
 {
   "schema": "coruja.capabilities.v1",
-  "version": "1.0.0-dev",
+  "version": "1.1.0-dev",
   "environment": "static development branch",
   "implemented": [
     "browser_url_triage",
@@ -8,15 +8,27 @@
     "local_json_export",
     "public_record_catalog",
     "catalog_filter",
-    "machine_readable_data"
+    "machine_readable_data",
+    "surface_registry",
+    "surface_static_filtered_dashboard",
+    "surface_local_unified_sqlite_gateway",
+    "pncp_json_import_local"
   ],
   "planned_not_enabled": [
     "remote_url_fetch",
     "job_queue",
     "MCP",
     "private_motor_adapter",
-    "public_investigation_submission"
+    "public_investigation_submission",
+    "hosted_surface_gateway",
+    "live_external_connectors",
+    "validated_procurement_publication"
   ],
   "network_submission": false,
-  "privacy": "Form fields processed in browser only; no remote submission."
+  "privacy": "Form fields processed in browser only; no remote submission.",
+  "surface": {
+    "static_snapshot": "../surface/snapshot.json",
+    "local_gateway": "../surface/openapi-local.json",
+    "local_only": true
+  }
 }

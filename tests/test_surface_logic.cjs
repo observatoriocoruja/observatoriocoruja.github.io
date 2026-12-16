@@ -1,0 +1,10 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {filterItems}=require('../assets/surface.js');
+const snapshot=require('../api/surface/snapshot.json');
+test('real catalog count',()=>assert.equal(snapshot.apis.length,15));
+test('source lookup',()=>assert.equal(filterItems(snapshot.apis,{q:'PNCP'})[0].id,'pncp'));
+test('accent-insensitive lookup',()=>assert.ok(filterItems(snapshot.apis,{q:'saude'}).length>0));
+test('filter by territorial scope',()=>assert.equal(filterItems(snapshot.apis,{scope:'Goiás'}).length,3));
+test('filter status',()=>assert.equal(filterItems(snapshot.apis,{state:'condicionado'}).length,2));
+test('bounded real procurement sample',()=>assert.equal(snapshot.procurements.length,10));
+test('only PNCP has live response verified',()=>assert.deepEqual(snapshot.apis.filter(x=>x.live_verified).map(x=>x.id),['pncp']));

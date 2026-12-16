@@ -23,7 +23,7 @@ try:
         try: urllib.request.urlopen(base,timeout=.4).close();break
         except Exception:time.sleep(.1)
     else:raise RuntimeError("Local preview unavailable")
-    for name in ['index.html','pesquisa.html']:
+    for name in ['index.html','pesquisa.html','surface.html']:
         h=Links();h.feed((root/name).read_text())
         for path in h.paths:
             if path.startswith(('http:','https:','mailto:')):continue
@@ -77,6 +77,16 @@ try:
         page.goto(base+'/pesquisa.html',wait_until='networkidle');page.locator('#catalog-search').fill('inexistente');check('catalog zero results',page.locator('#catalog-empty').is_visible())
         page.locator('#catalog-search').fill('portal');check('catalog matching result',page.locator('.catalog-row').is_visible())
         page.screenshot(path=str(out/'portal-pesquisa.png'),full_page=True)
+        page.goto(base+'/surface.html',wait_until='networkidle')
+        page.wait_for_function("document.querySelector('#m-total').textContent==='15'")
+        check('surface catalog loads',page.locator('.source-card').count()==15)
+        page.locator('#surface-search').fill('PNCP');page.get_by_role('button',name='Consultar índice').click()
+        page.wait_for_function("document.querySelector('#surface-count').textContent==='1 resultado(s)'")
+        check('surface filter matches',page.locator('.source-card').count()==1)
+        page.locator('#surface-resource').select_option('procurements')
+        page.get_by_role('button',name='Limpar').click()
+        check('surface desktop no overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+        page.screenshot(path=str(out/'portal-surface.png'),full_page=True)
         check('no browser external requests',not outside);check('no form POST',not post_requests);check('no JS errors',not errors)
         mobile=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion='reduce').new_page()
         mobile.goto(base,wait_until='networkidle');check('mobile no horizontal overflow',mobile.evaluate('document.documentElement.scrollWidth<=innerWidth'))
