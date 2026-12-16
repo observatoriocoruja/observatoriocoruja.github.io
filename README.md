@@ -46,3 +46,13 @@ python -m worker.pncp --start 2026-12-01 --end 2026-12-01 --uf GO --municipality
 python -m worker.preview --port 8765 --pncp-json /tmp/pncp-resposta-nova.json
 ```
 - O importador não publica automaticamente. Resultados importados não provam execução ou regularidade. Preservar a separação entre prova de resposta, integridade, validação substantiva e autorização de publicação.
+
+## Surface Agents v1.2 — piloto fechado de custo zero
+
+O piloto autenticado é distinto do portal público. A API é local, persistente,
+portável e não envia dados nem chaves a serviços de IA. Clientes executam seus
+próprios agentes e usam uma credencial Surface para recuperar metadados.
+Consulte [o guia do piloto](docs/PILOTO_SAAS.md) e o
+[OpenAPI específico](api/surface/openapi-pilot.json). Não há deploy público,
+cadastro de clientes reais ou MCP ativo. GitHub Actions é destinado a testes,
+não à hospedagem contínua de um serviço SaaS.

@@ -1,0 +1,12 @@
+# Development container only; not a production web server.
+FROM python:3.12-slim
+WORKDIR /app
+RUN groupadd -r surface && useradd -r -g surface -m surface && mkdir -p /state && chown surface:surface /state
+COPY --chown=surface:surface worker/ /app/worker/
+COPY --chown=surface:surface pilot/ /app/pilot/
+COPY --chown=surface:surface api/surface/snapshot.json /app/api/surface/snapshot.json
+USER surface
+ENV PYTHONDONTWRITEBYTECODE=1 SURFACE_CONTAINER=1
+EXPOSE 8766
+VOLUME ["/state"]
+CMD ["python","-m","pilot","--db","/state/pilot.sqlite3","serve","--container"]

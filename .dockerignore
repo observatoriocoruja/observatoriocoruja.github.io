@@ -1,0 +1,13 @@
+.git
+.github
+__pycache__
+**/__pycache__
+**/*.pyc
+.env*
+*.sqlite*
+*.db
+*.token
+*.key
+private
+data
+tests

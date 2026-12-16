@@ -1,0 +1,260 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Surface Agents — piloto local fechado",
+    "version": "1.2.0-dev",
+    "description": "API de leitura com índice persistente e chaves Surface próprias. Sem servidor remoto publicado, sem chaves de provedores de IA, sem rede externa."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8766"
+    }
+  ],
+  "paths": {
+    "/surface/v1/query": {
+      "get": {
+        "operationId": "querySurface",
+        "summary": "Pesquisar fontes, referências e metadados importados",
+        "parameters": [
+          {
+            "name": "resource",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "apis",
+                "evidence",
+                "procurements"
+              ],
+              "default": "apis"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado filtrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema",
+                    "mode",
+                    "resource",
+                    "total",
+                    "limit",
+                    "offset",
+                    "items",
+                    "external_request",
+                    "provenance",
+                    "usage",
+                    "request_id"
+                  ],
+                  "properties": {
+                    "schema": {
+                      "const": "surface.query.v1"
+                    },
+                    "mode": {
+                      "const": "persistent_local_pilot"
+                    },
+                    "resource": {
+                      "type": "string",
+                      "enum": [
+                        "apis",
+                        "evidence",
+                        "procurements"
+                      ],
+                      "default": "apis"
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "default": 25
+                    },
+                    "offset": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "default": 0
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "external_request": {
+                      "const": false
+                    },
+                    "provenance": {
+                      "type": "object"
+                    },
+                    "usage": {
+                      "type": "object"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Entrada inválida"
+          },
+          "403": {
+            "description": "Origem local exigida"
+          },
+          "401": {
+            "description": "Chave Surface inválida, expirada ou revogada"
+          },
+          "429": {
+            "description": "Cota atingida",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Estado indisponível"
+          }
+        },
+        "security": [
+          {
+            "surfaceBearer": []
+          }
+        ]
+      }
+    },
+    "/surface/v1/usage": {
+      "get": {
+        "operationId": "getOwnUsage",
+        "security": [
+          {
+            "surfaceBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cotas do próprio cliente"
+          },
+          "401": {
+            "description": "Chave inválida"
+          },
+          "503": {
+            "description": "Estado indisponível"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "checkHealth",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Saúde do serviço local"
+          }
+        }
+      }
+    },
+    "/surface/v1/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Capacidades e limites atuais"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "surfaceBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Surface pilot key"
+      }
+    }
+  }
+}

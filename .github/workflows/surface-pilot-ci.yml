@@ -1,0 +1,22 @@
+name: Surface pilot CI
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/surface-saas-pilot]
+permissions:
+  contents: read
+concurrency:
+  group: surface-pilot-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python tests
+        run: python3 -m unittest discover -s tests -v
+      - name: JavaScript unit tests
+        run: node --test tests/test_browser_logic.cjs tests/test_surface_logic.cjs
+      - name: Manifest verification
+        run: sha256sum -c MANIFESTO_SHA256.txt

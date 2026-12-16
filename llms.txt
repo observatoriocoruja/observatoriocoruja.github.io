@@ -15,3 +15,5 @@ Use as fontes primárias e preserve seus limites. O exemplo sintético não é e
 - [Catálogo de integrações](api/surface/registry.json)
 - [Índice reduzido](api/surface/snapshot.json): filtros locais sobre metadados.
 - [Contrato de gateway local](api/surface/openapi-local.json): endpoint de desenvolvimento, sem endereço remoto publicado.
+- [Contrato Surface Agents piloto fechado](api/surface/openapi-pilot.json): API autenticada em loopback; não há serviço público remoto.
+- [Guia do piloto e migração](docs/PILOTO_SAAS.md): execução local, chaves Surface, cotas e portabilidade. Nenhuma chave de modelo é solicitada.
