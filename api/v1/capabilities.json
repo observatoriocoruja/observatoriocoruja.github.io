@@ -1,0 +1,22 @@
+{
+  "schema": "coruja.capabilities.v1",
+  "version": "1.0.0-dev",
+  "environment": "static development branch",
+  "implemented": [
+    "browser_url_triage",
+    "local_synthetic_hash_demo",
+    "local_json_export",
+    "public_record_catalog",
+    "catalog_filter",
+    "machine_readable_data"
+  ],
+  "planned_not_enabled": [
+    "remote_url_fetch",
+    "job_queue",
+    "MCP",
+    "private_motor_adapter",
+    "public_investigation_submission"
+  ],
+  "network_submission": false,
+  "privacy": "Form fields processed in browser only; no remote submission."
+}

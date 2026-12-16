@@ -1,0 +1,13 @@
+{
+  "schema": "coruja.catalog.v1",
+  "version": "1.0.0-dev",
+  "items": [
+    {
+      "id": "OBS-PORTAL-001",
+      "title": "Registro da versão original do portal",
+      "date": "2026-12-16",
+      "path": "records/OBS-PORTAL-001.json",
+      "status": "CONFIRMADO NO CÓDIGO"
+    }
+  ]
+}

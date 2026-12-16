@@ -1,0 +1,10 @@
+{
+  "schema": "coruja.changes.v1",
+  "items": [
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0-dev",
+      "description": "Criação proposta da bancada local, catálogo e camada estruturada. Sem deploy."
+    }
+  ]
+}

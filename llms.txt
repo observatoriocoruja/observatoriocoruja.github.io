@@ -1,0 +1,11 @@
+# Observatório da Coruja
+> Iniciativa independente de cidadania, pesquisa e investigação documental. Fontes e resultados não são afirmações de autoridade institucional.
+## Recursos públicos
+- [Portal](index.html): propósito e triagem local de URLs.
+- [Modo pesquisador](pesquisa.html): metodologia, registros e formatos abertos.
+- [Capacidades](api/v1/capabilities.json): escopo implementado; não há coleta remota, fila ou MCP ativos.
+- [Catálogo](api/v1/catalog.json): registros públicos e seus limites.
+- [Metodologia](api/v1/methodology.json): procedimento de verificação.
+- [Contrato de dados](api/v1/openapi.json): leitura dos recursos estáticos.
+- [Correções](api/v1/corrections.json): alterações editoriais registradas.
+Use as fontes primárias e preserve seus limites. O exemplo sintético não é evidência de acesso remoto. Nenhum acesso ao acervo privado é concedido por estes arquivos.

@@ -1,0 +1,26 @@
+{
+  "schema": "coruja.methodology.v1",
+  "version": "1.0-dev",
+  "stages": [
+    "scope",
+    "authorized_retrieval",
+    "evidence_extraction",
+    "contradictory_review",
+    "provenance",
+    "human_validation"
+  ],
+  "outcomes": [
+    "confirmed",
+    "partial",
+    "not_located_in_consulted_sources",
+    "blocked",
+    "technical_failure",
+    "not_determined"
+  ],
+  "limits": [
+    "No circumvention of authentication or access restrictions",
+    "HTTP success is not proof of complete reading",
+    "Hash is integrity marker, not proof of truth",
+    "No private materials in public catalog"
+  ]
+}

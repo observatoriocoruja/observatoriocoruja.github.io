@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://observatoriocoruja.github.io/sitemap.xml

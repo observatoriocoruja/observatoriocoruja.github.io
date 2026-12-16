@@ -1,0 +1,159 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Observatório da Coruja — catálogo estático",
+    "version": "1.0.0-dev",
+    "description": "Contrato apenas para arquivos de leitura; sem POST, fila ou coleta externa."
+  },
+  "servers": [
+    {
+      "url": "./"
+    }
+  ],
+  "paths": {
+    "/capabilities.json": {
+      "get": {
+        "operationId": "get_capabilities_json",
+        "summary": "Consultar capabilities.json",
+        "responses": {
+          "200": {
+            "description": "Documento JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog.json": {
+      "get": {
+        "operationId": "get_catalog_json",
+        "summary": "Consultar catalog.json",
+        "responses": {
+          "200": {
+            "description": "Documento JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/methodology.json": {
+      "get": {
+        "operationId": "get_methodology_json",
+        "summary": "Consultar methodology.json",
+        "responses": {
+          "200": {
+            "description": "Documento JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources.json": {
+      "get": {
+        "operationId": "get_sources_json",
+        "summary": "Consultar sources.json",
+        "responses": {
+          "200": {
+            "description": "Documento JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/changes.json": {
+      "get": {
+        "operationId": "get_changes_json",
+        "summary": "Consultar changes.json",
+        "responses": {
+          "200": {
+            "description": "Documento JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/corrections.json": {
+      "get": {
+        "operationId": "get_corrections_json",
+        "summary": "Consultar corrections.json",
+        "responses": {
+          "200": {
+            "description": "Documento JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/records/OBS-PORTAL-001.json": {
+      "get": {
+        "operationId": "get_records_OBS_PORTAL_001_json",
+        "summary": "Consultar records/OBS-PORTAL-001.json",
+        "responses": {
+          "200": {
+            "description": "Documento JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "get_openapi_json",
+        "summary": "Consultar openapi.json",
+        "responses": {
+          "200": {
+            "description": "Documento JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

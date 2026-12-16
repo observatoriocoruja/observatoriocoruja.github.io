@@ -1,0 +1,26 @@
+{
+  "schema": "coruja.sources.v1",
+  "sources": [
+    {
+      "title": "Diário Oficial da União",
+      "url": "https://www.in.gov.br/"
+    },
+    {
+      "title": "Prefeitura de Goiânia",
+      "url": "https://www.goiania.go.gov.br/"
+    },
+    {
+      "title": "MP-GO",
+      "url": "https://www.mpgo.mp.br/"
+    },
+    {
+      "title": "TCM-GO",
+      "url": "https://www.tcmgo.tc.br/"
+    },
+    {
+      "title": "Repositório do portal",
+      "url": "https://github.com/observatoriocoruja/observatoriocoruja.github.io"
+    }
+  ],
+  "note": "Referências de partida; disponibilidade HTTP não verificada neste catálogo."
+}

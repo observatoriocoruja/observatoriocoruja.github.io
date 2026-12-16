@@ -1,0 +1,10 @@
+const fs=require('node:fs'),vm=require('node:vm'),test=require('node:test'),assert=require('node:assert/strict');
+const sandbox={document:{getElementById:()=>null},URL,TextEncoder,Array,Set};
+vm.createContext(sandbox);vm.runInContext(fs.readFileSync('assets/app.js','utf8'),sandbox);
+const check = raw=>sandbox.validate(raw);
+const denied=['','http://example.org/','https://user:pass@example.org/','https://127.0.0.1/','https://[::1]/','https://example.org/?private=1','https://example.org/#x','https://example.org:443/','https://internal.local/','https://good.org\\@bad.org/'];
+for(const raw of denied)test('reject '+JSON.stringify(raw),()=>assert.equal(check(raw).ok,false));
+test('exact pilot',()=>assert.equal(check('https://observatoriocoruja.github.io/').eligible,true));
+test('other path not pilot',()=>assert.equal(check('https://observatoriocoruja.github.io/outro').eligible,false));
+test('unapproved host manual',()=>assert.equal(check('https://example.org/doc').eligible,false));
+test('normalized host',()=>assert.equal(check('https://OBSERVATORIOCORUJA.GITHUB.IO/').url,'https://observatoriocoruja.github.io/'));
