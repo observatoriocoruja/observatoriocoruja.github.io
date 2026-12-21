@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Consulte fontes, evidências e contratações do snapshot do Surface Live e confira um caso na fonte oficial do PNCP.">
+<title>Surface Live · Observatório da Coruja</title>
+<style>
+:root{color-scheme:light;--ink:#10242c;--muted:#465e64;--line:#cbd9da;--paper:#f1f6f6;--white:#fff;--navy:#101315;--teal:#075d59;--accent:#eac16e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}a{color:var(--teal);text-underline-offset:.18em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a26500;outline-offset:3px}[hidden]{display:none!important}.shell{width:min(100% - 2rem,68rem);margin-inline:auto}.skip{position:absolute;left:.5rem;top:-8rem;background:#fff;padding:.6rem}.skip:focus{top:.5rem;z-index:3}.mast{background:var(--navy);color:var(--white);padding:3rem 0 3.25rem;border-bottom:4px solid var(--accent)}.mast p{max-width:45rem}.eyebrow{font-weight:750;color:var(--accent);font-size:.875rem;text-transform:uppercase;letter-spacing:.12em;margin:0}.mast h1{margin:.1rem 0 .65rem;font-size:clamp(2.7rem,9vw,5rem);line-height:1.04;letter-spacing:-.065em}.mast .intro{color:#dfedee;margin:.6rem 0 1.35rem}.nav{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}.nav a{color:#fff;font-weight:650}.nav .primary{color:var(--ink);background:var(--accent);text-decoration:none;padding:.52rem .9rem;border-radius:.4rem}.content{padding:1.65rem 0 2rem;display:grid;gap:1.25rem}.panel{padding:clamp(1rem,4vw,1.7rem);background:var(--white);border:1px solid var(--line);border-radius:.75rem}.panel h2{font-size:clamp(1.55rem,5vw,2.2rem);line-height:1.15;margin:.28rem 0 .55rem;letter-spacing:-.04em}.panel p{margin:.5rem 0}.subtle{color:var(--muted)}.tag{display:inline-block;font-size:.875rem;font-weight:700;padding:.15rem .48rem;border-radius:.25rem;background:#e1efed;color:#07514d}.controls{display:grid;grid-template-columns:1.15fr 2fr 1fr auto;gap:.65rem;align-items:end;margin:1.1rem 0}.field{display:grid;gap:.25rem;min-width:0}.field span{font-weight:650;font-size:.875rem}input,select,button{min-height:2.75rem;font:inherit;color:var(--ink);border-radius:.42rem;border:1px solid #91a7a8;background:#fff;padding:.42rem .6rem}input,select{min-width:0;width:100%}button{cursor:pointer;font-weight:650}button:hover{background:#e4efed}.results{list-style:none;padding:0;margin:.6rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.result{border:1px solid var(--line);border-radius:.5rem;padding:.85rem;overflow-wrap:anywhere}.result h3{font-size:1.025rem;line-height:1.35;margin:.2rem 0}.result p{margin:.35rem 0}.result a{display:inline-block;margin:.25rem .6rem .1rem 0;font-weight:650}.compare{margin:.85rem 0;border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:anywhere}.compare th,.compare td{border-bottom:1px solid var(--line);text-align:left;padding:.65rem .55rem;vertical-align:top}.compare thead{background:#e9f2f1}.compare th:first-child{width:26%}.comparison-links{display:flex;gap:1rem;flex-wrap:wrap}.comparison-links a{font-weight:650}.foot{color:var(--muted);padding:0 0 2rem}.status{font-weight:650}.empty{padding:.7rem;border:1px dashed var(--line);border-radius:.5rem}
+@media(max-width:46rem){
+  .mast{padding:2rem 0}.content,.controls,.results{display:block}.content>.panel+.panel,.results>li+li{margin-top:.75rem}.controls>*{margin-bottom:.65rem}.controls button{width:100%}
+  .compare,.compare tbody,.compare tr,.compare th,.compare td{display:block}.compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .compare tbody tr{border:1px solid var(--line);border-radius:.45rem;margin-top:.6rem;padding:.6rem .7rem}.compare th:first-child{width:auto}.compare th,.compare td{padding:.22rem 0;border:0}.compare td+td{margin-top:.35rem}.compare td::before{content:attr(data-source);display:block;color:var(--muted);font-size:.875rem;font-weight:700}.comparison-links{display:grid;gap:.65rem}
+}@media(max-width:26rem){.shell{width:calc(100% - 1.25rem)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#principal">Pular para o conteúdo</a>
+<header class="mast"><div class="shell">
+<p class="eyebrow">Observatório da Coruja</p><h1>Surface Live</h1>
+<p class="intro">Consulte fontes, evidências e contratações públicas. A busca usa o snapshot do projeto. O caso da UFG inclui uma conferência separada no PNCP.</p>
+<nav class="nav" aria-label="Navegação"><a href="./">Portal do Observatório</a><a class="primary" href="#catalogo">Buscar no catálogo</a><a href="#conferencia">Ver caso conferido</a></nav>
+</div></header>
+<main class="shell content" id="principal">
+<section class="panel" id="catalogo" aria-labelledby="catalogo-titulo">
+<h2 id="catalogo-titulo">Catálogo e contratações</h2>
+<p class="subtle">Amostra de Goiânia, observada em 16/12/2026. Para informações atuais de uma contratação, consulte a ficha oficial.</p>
+<form class="controls" id="filters">
+<label class="field"><span>Categoria</span><select id="category"><option value="procurements">Contratações PNCP</option><option value="apis">Fontes e APIs</option><option value="evidence">Evidências</option></select></label>
+<label class="field"><span>Busca</span><input id="query" type="search" placeholder="Número PNCP, nome ou tema" autocomplete="off"></label>
+<label class="field"><span>Abrangência</span><select id="scope"></select></label>
+<button type="reset">Limpar</button>
+</form>
+<p id="status" class="status" role="status"></p>
+<p id="empty" class="empty" hidden>Nenhum resultado. Tente outro termo ou limpe os filtros.</p>
+<ul id="results" class="results"></ul>
+<noscript><p>Ative o JavaScript para pesquisar o catálogo. A conferência abaixo continua disponível.</p></noscript>
+</section>
+<section class="panel" id="conferencia" aria-labelledby="conferencia-titulo">
+<span class="tag">Conferido em 20/12/2026</span>
+<h2 id="conferencia-titulo">Dispensa 199/2026 · UFG</h2>
+<p class="subtle">O identificador, a data e o município coincidem nas duas fontes. O valor abaixo é estimado.</p>
+<table class="compare" role="table" aria-label="Comparação entre o snapshot e o PNCP">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Campo</th><th role="columnheader" scope="col">Snapshot</th><th role="columnheader" scope="col">PNCP oficial</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Controle</th><td role="cell" data-source="Snapshot">01567601000143-1-000365/2026</td><td role="cell" data-source="PNCP oficial">01567601000143-1-000365/2026</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Publicação</th><td role="cell" data-source="Snapshot">01/12/2026</td><td role="cell" data-source="PNCP oficial">01/12/2026</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Município</th><td role="cell" data-source="Snapshot">IBGE 5208707</td><td role="cell" data-source="PNCP oficial">Goiânia/GO · IBGE 5208707</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Órgão</th><td role="cell" data-source="Snapshot">CNPJ no número de controle</td><td role="cell" data-source="PNCP oficial">Universidade Federal de Goiás</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Objeto</th><td role="cell" data-source="Snapshot">Campo ausente</td><td role="cell" data-source="PNCP oficial">EPIs e escadas</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Valor estimado</th><td role="cell" data-source="Snapshot">Campo ausente</td><td role="cell" data-source="PNCP oficial">R$ 7.587,46</td></tr>
+</tbody></table>
+<div class="comparison-links">
+<a href="https://pncp.gov.br/app/editais/01567601000143/2026/365">Abrir ficha no PNCP</a>
+<a href="https://pncp.gov.br/api/consulta/v1/orgaos/01567601000143/compras/2026/365">Consultar dados oficiais em JSON</a>
+</div>
+</section>
+</main>
+<footer class="shell foot"><p>Snapshot de pesquisa. A demonstração consulta os dados desta página. O Worker de laboratório tem acesso restrito.</p></footer>
+<script id="snapshot" type="application/json">{"apis":[{"id":"pncp","title":"PNCP","scope":"Federal","topic":"Contratações","access":"API REST","state":"documentada","source_url":"https://www.gov.br/pncp/pt-br/acesso-a-informacao/copy_of_dados-abertos","documentation_url":"https://www.gov.br/pncp/pt-br/pncp/manuais","endpoint_reference":"https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao","checked_at":"2026-12-16","live_verified":true,"adapter":"pncp-import-local","limits":"Uma consulta real HTTP 200 em 16/12/2026. 10 de 15 registros informados. Importação local; não é validação substantiva das contratações.","sample":{"source":"pncp","query_url":"https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261201&dataFinal=20261201&codigoModalidadeContratacao=8&uf=GO&codigoMunicipioIbge=5208707&pagina=1&tamanhoPagina=10","observed_on":"2026-12-16","http_status":200,"raw_bytes":22653,"raw_sha256":"644fd485e216329baa9582f736518907e31737794dc66d91a47ae21d1f4ae23e","reported_total":15,"page":1,"returned":10,"scope":"Goiânia (IBGE 5208707), 01/12/2026, modalidade 8, primeira página","epistemic_status":"OBSERVADO NA RESPOSTA; estrutura validada; não é comprovação de execução, regularidade ou exaustividade","privacy":"Somente identificador público, data, UF, código IBGE e hash da resposta. Sem objeto livre, valores ou dados de fornecedor."}},{"id":"dados-gov","title":"Dados.gov.br","scope":"Federal","topic":"Catálogos","access":"API REST","state":"documentada","source_url":"https://dados.gov.br/","documentation_url":"https://www.gov.br/conecta/catalogo/apis/api-portal-de-dados-abertos/","endpoint_reference":null,"checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"Catálogo de metadados, não substitui a base original."},{"id":"transparencia","title":"Portal da Transparência","scope":"Federal","topic":"Orçamento","access":"API REST + CSV","state":"documentada","source_url":"https://portaldatransparencia.gov.br/download-de-dados","documentation_url":"https://www.gov.br/conecta/catalogo/apis/portal-da-transparencia-do-governo-federal","endpoint_reference":"https://api.portaldatransparencia.gov.br/swagger-ui/index.html","checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"Conferir autenticação, limites e disponibilidade por operação."},{"id":"compras","title":"Compras.gov.br","scope":"Federal","topic":"Contratações","access":"API REST + arquivos","state":"documentada","source_url":"https://www.gov.br/compras/","documentation_url":"https://www.gov.br/compras/pt-br/acesso-a-informacao/manuais","endpoint_reference":null,"checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"Manuais e exemplos oficiais; operação ao vivo não testada."},{"id":"cnes","title":"CNES / OpenDataSUS","scope":"Federal","topic":"Saúde","access":"API + arquivos","state":"documentada","source_url":"https://dadosabertos.saude.gov.br/dataset?tags=CNES","documentation_url":"https://www.gov.br/pt-br/servicos/consultar-as-bases-de-dados-no-portal-de-dados-abertos-do-sus","endpoint_reference":null,"checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"Acesso conforme recurso; cadastro não equivale à presença efetiva. Não indexar pessoas."},{"id":"siops","title":"SIOPS","scope":"Federal","topic":"Saúde","access":"Webservice + CSV","state":"documentada","source_url":"https://portalfns.saude.gov.br/siops/siops-downloads/","documentation_url":"https://portalfns.saude.gov.br/siops/","endpoint_reference":null,"checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"Despesas e receitas declaradas em saúde."},{"id":"fns","title":"Fundo Nacional de Saúde","scope":"Federal","topic":"Saúde","access":"Consulta web","state":"consulta-web","source_url":"https://portalfns.saude.gov.br/consultas/","documentation_url":"https://portalfns.saude.gov.br/consultas/","endpoint_reference":null,"checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"API de integração não determinada."},{"id":"camara","title":"Câmara dos Deputados","scope":"Federal","topic":"Legislação","access":"API REST + arquivos","state":"documentada","source_url":"https://dadosabertos.camara.leg.br/","documentation_url":"https://dadosabertos.camara.leg.br/swagger/api.html?tab=staticfile","endpoint_reference":"https://dadosabertos.camara.leg.br/api/v2/","checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"Proposições e atividade legislativa; não testada ao vivo."},{"id":"datajud","title":"DataJud / CNJ","scope":"Federal","topic":"Justiça","access":"API pública","state":"documentada","source_url":"https://www.cnj.jus.br/api-publica/","documentation_url":"https://www.cnj.jus.br/api-publica/","endpoint_reference":null,"checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"Somente metadados públicos e conforme termos; não expor partes."},{"id":"inlabs","title":"INLABS / DOU","scope":"Federal","topic":"Atos oficiais","access":"XML + PDF","state":"condicionado","source_url":"https://inlabs.in.gov.br/","documentation_url":"https://inlabs.in.gov.br/","endpoint_reference":null,"checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"Cadastro requerido pelo portal. Não automatizar login."},{"id":"goias","title":"Dados Abertos Goiás","scope":"Goiás","topic":"Catálogos","access":"CKAN REST + CSV","state":"documentada","source_url":"https://dadosabertos.go.gov.br/","documentation_url":"https://transparencia.go.gov.br/api-de-dados-abertos/","endpoint_reference":"https://dadosabertos.go.gov.br/api/3/action/datastore_search","checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"Somente consultas por recurso identificado."},{"id":"mpgo","title":"MP-GO","scope":"Goiás","topic":"Fiscalização","access":"Swagger / JSON","state":"em-verificacao","source_url":"https://www.mpgo.mp.br/portal/pagina/governo-digital","documentation_url":"https://www.mpgo.mp.br/transparencia/swagger/dist/index.html?url=/transparencia/apidocs/api-docs.json","endpoint_reference":null,"checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"Documentação aberta; servidor de produção e escopo não determinados."},{"id":"tcmgo","title":"TCM-GO","scope":"Goiás","topic":"Fiscalização","access":"Webservice","state":"condicionado","source_url":"https://www.tcmgo.tc.br/site/portal/acesso-automatizado-aos-dados-abertos-api/","documentation_url":"https://ws.tcm.go.gov.br/api/","endpoint_reference":null,"checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"Termos e tokens; não aceitos nem solicitados."},{"id":"goiania","title":"Dados Abertos Goiânia","scope":"Goiânia","topic":"Catálogos","access":"Portal de dados","state":"consulta-web","source_url":"https://dadosabertos.goiania.go.gov.br/","documentation_url":"https://dadosabertos.goiania.go.gov.br/","endpoint_reference":null,"checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"API abrangente não determinada."},{"id":"dom-goiania","title":"Diário Oficial Goiânia","scope":"Goiânia","topic":"Atos oficiais","access":"Consulta web","state":"consulta-web","source_url":"https://www.goiania.go.gov.br/casa-civil/diario-oficial/","documentation_url":"https://www.goiania.go.gov.br/casa-civil/diario-oficial/","endpoint_reference":null,"checked_at":"2026-12-16","live_verified":false,"adapter":null,"limits":"Pesquisa por número, ano e assunto; API não confirmada."}],"evidence":[{"id":"OBS-PORTAL-001","title":"Registro da versão original do portal","scope":"Observatório","topic":"Evidência","state":"registro-publicado","date":"2026-12-16","source_url":"api/v1/records/OBS-PORTAL-001.json","limits":"Registro do código original, não verificação de fonte externa."}],"procurements":[{"id":"01567601000143-1-000365/2026","title":"Contratação PNCP 01567601000143-1-000365/2026","scope":"GO","topic":"Contratações","state":"importado-nao-validado","source_url":"https://pncp.gov.br/app/editais","publication_date":"2026-12-01","municipality_ibge":"5208707","raw_sha256":"644fd485e216329baa9582f736518907e31737794dc66d91a47ae21d1f4ae23e","limits":"Metadado observado na resposta PNCP de 16/12/2026; estrutura e integridade da resposta verificadas, sem validação substantiva, execução ou regularidade."},{"id":"10870883000144-1-000099/2026","title":"Contratação PNCP 10870883000144-1-000099/2026","scope":"GO","topic":"Contratações","state":"importado-nao-validado","source_url":"https://pncp.gov.br/app/editais","publication_date":"2026-12-01","municipality_ibge":"5208707","raw_sha256":"644fd485e216329baa9582f736518907e31737794dc66d91a47ae21d1f4ae23e","limits":"Metadado observado na resposta PNCP de 16/12/2026; estrutura e integridade da resposta verificadas, sem validação substantiva, execução ou regularidade."},{"id":"10651417000178-1-000254/2026","title":"Contratação PNCP 10651417000178-1-000254/2026","scope":"GO","topic":"Contratações","state":"importado-nao-validado","source_url":"https://pncp.gov.br/app/editais","publication_date":"2026-12-01","municipality_ibge":"5208707","raw_sha256":"644fd485e216329baa9582f736518907e31737794dc66d91a47ae21d1f4ae23e","limits":"Metadado observado na resposta PNCP de 16/12/2026; estrutura e integridade da resposta verificadas, sem validação substantiva, execução ou regularidade."},{"id":"10870883000144-1-000100/2026","title":"Contratação PNCP 10870883000144-1-000100/2026","scope":"GO","topic":"Contratações","state":"importado-nao-validado","source_url":"https://pncp.gov.br/app/editais","publication_date":"2026-12-01","municipality_ibge":"5208707","raw_sha256":"644fd485e216329baa9582f736518907e31737794dc66d91a47ae21d1f4ae23e","limits":"Metadado observado na resposta PNCP de 16/12/2026; estrutura e integridade da resposta verificadas, sem validação substantiva, execução ou regularidade."},{"id":"10870883000144-1-000101/2026","title":"Contratação PNCP 10870883000144-1-000101/2026","scope":"GO","topic":"Contratações","state":"importado-nao-validado","source_url":"https://pncp.gov.br/app/editais","publication_date":"2026-12-01","municipality_ibge":"5208707","raw_sha256":"644fd485e216329baa9582f736518907e31737794dc66d91a47ae21d1f4ae23e","limits":"Metadado observado na resposta PNCP de 16/12/2026; estrutura e integridade da resposta verificadas, sem validação substantiva, execução ou regularidade."},{"id":"02292266000180-1-000184/2026","title":"Contratação PNCP 02292266000180-1-000184/2026","scope":"GO","topic":"Contratações","state":"importado-nao-validado","source_url":"https://pncp.gov.br/app/editais","publication_date":"2026-12-01","municipality_ibge":"5208707","raw_sha256":"644fd485e216329baa9582f736518907e31737794dc66d91a47ae21d1f4ae23e","limits":"Metadado observado na resposta PNCP de 16/12/2026; estrutura e integridade da resposta verificadas, sem validação substantiva, execução ou regularidade."},{"id":"10870883000144-1-000102/2026","title":"Contratação PNCP 10870883000144-1-000102/2026","scope":"GO","topic":"Contratações","state":"importado-nao-validado","source_url":"https://pncp.gov.br/app/editais","publication_date":"2026-12-01","municipality_ibge":"5208707","raw_sha256":"644fd485e216329baa9582f736518907e31737794dc66d91a47ae21d1f4ae23e","limits":"Metadado observado na resposta PNCP de 16/12/2026; estrutura e integridade da resposta verificadas, sem validação substantiva, execução ou regularidade."},{"id":"25141524000123-1-000025/2027","title":"Contratação PNCP 25141524000123-1-000025/2027","scope":"GO","topic":"Contratações","state":"importado-nao-validado","source_url":"https://pncp.gov.br/app/editais","publication_date":"2026-12-01","municipality_ibge":"5208707","raw_sha256":"644fd485e216329baa9582f736518907e31737794dc66d91a47ae21d1f4ae23e","limits":"Metadado observado na resposta PNCP de 16/12/2026; estrutura e integridade da resposta verificadas, sem validação substantiva, execução ou regularidade."},{"id":"10651417000178-1-000255/2026","title":"Contratação PNCP 10651417000178-1-000255/2026","scope":"GO","topic":"Contratações","state":"importado-nao-validado","source_url":"https://pncp.gov.br/app/editais","publication_date":"2026-12-01","municipality_ibge":"5208707","raw_sha256":"644fd485e216329baa9582f736518907e31737794dc66d91a47ae21d1f4ae23e","limits":"Metadado observado na resposta PNCP de 16/12/2026; estrutura e integridade da resposta verificadas, sem validação substantiva, execução ou regularidade."},{"id":"10870883000144-1-000103/2026","title":"Contratação PNCP 10870883000144-1-000103/2026","scope":"GO","topic":"Contratações","state":"importado-nao-validado","source_url":"https://pncp.gov.br/app/editais","publication_date":"2026-12-01","municipality_ibge":"5208707","raw_sha256":"644fd485e216329baa9582f736518907e31737794dc66d91a47ae21d1f4ae23e","limits":"Metadado observado na resposta PNCP de 16/12/2026; estrutura e integridade da resposta verificadas, sem validação substantiva, execução ou regularidade."}]}</script>
+<script>
+'use strict';
+const records = JSON.parse(document.getElementById('snapshot').textContent);
+const verifiedId = '01567601000143-1-000365/2026';
+const base = 'https://github.com/observatoriocoruja/observatoriocoruja.github.io/blob/ffc1798c1f6395531468c9dca6f1982b60686171/';
+const form = document.getElementById('filters');
+const category = document.getElementById('category');
+const query = document.getElementById('query');
+const scope = document.getElementById('scope');
+const results = document.getElementById('results');
+const status = document.getElementById('status');
+const empty = document.getElementById('empty');
+
+function normalize(value) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function refreshScopes() {
+  const selected = scope.value;
+  const options = [...new Set(records[category.value].map(record => record.scope).filter(Boolean))];
+  options.sort((left, right) => left.localeCompare(right, 'pt-BR'));
+  scope.replaceChildren(new Option('Todas', ''), ...options.map(value => new Option(value, value)));
+  if (options.includes(selected)) scope.value = selected;
+}
+
+function makeElement(tag, value, className) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+function makeLink(label, url, external) {
+  const link = makeElement('a', label);
+  link.href = url;
+  if (external) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
+  return link;
+}
+
+function sourceFor(record) {
+  const pncp = /^(\d{14})-1-(\d{6})\/(\d{4})$/.exec(record.id);
+  if (pncp) return 'https://pncp.gov.br/app/editais/' + pncp[1] + '/' + pncp[3] + '/' + Number(pncp[2]);
+  if (!record.source_url) return '';
+  const url = new URL(record.source_url, base);
+  return url.protocol === 'https:' ? url.href : '';
+}
+
+function card(record) {
+  const item = makeElement('li', '', 'result');
+  const verified = record.id === verifiedId;
+  const heading = verified ? 'Dispensa 199/2026 · UFG' : record.title;
+  if (verified) item.append(makeElement('span', 'Conferido na fonte', 'tag'));
+  item.append(makeElement('h3', heading));
+  const date = record.publication_date ?? record.date;
+  const formattedDate = date?.split('-').reverse().join('/');
+  const meta = [record.scope, record.topic, formattedDate].filter(Boolean).join(' · ');
+  item.append(makeElement('p', meta, 'subtle'));
+  if (verified) item.append(makeElement('p', record.id));
+  if (record.limits && category.value !== 'procurements') item.append(makeElement('p', record.limits, 'subtle'));
+  if (verified) item.append(makeLink('Ver conferência', '#conferencia'));
+  const source = sourceFor(record);
+  if (source) item.append(makeLink(category.value === 'procurements' ? 'Abrir no PNCP' : 'Abrir fonte', source, category.value !== 'procurements'));
+  return item;
+}
+
+function render() {
+  const terms = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
+  const catalog = records[category.value];
+  const matching = catalog.filter(record => {
+    if (scope.value && record.scope !== scope.value) return false;
+    const extra = record.id === verifiedId ? 'UFG Universidade Federal de Goiás Dispensa 199/2026 EPIs escadas' : '';
+    const index = normalize([record.id, record.title, record.scope, record.topic, record.state, extra].filter(Boolean).join(' '));
+    return terms.every(term => index.includes(term));
+  });
+  results.replaceChildren(...matching.map(card));
+  status.textContent = matching.length + (matching.length === 1 ? ' resultado' : ' resultados');
+  empty.hidden = matching.length !== 0;
+}
+
+category.addEventListener('change', () => { refreshScopes(); render(); });
+scope.addEventListener('change', render);
+query.addEventListener('input', render);
+form.addEventListener('submit', event => { event.preventDefault(); render(); });
+form.addEventListener('reset', () => setTimeout(() => { refreshScopes(); render(); }, 0));
+refreshScopes();
+render();
+</script>
+</body>
+</html>
