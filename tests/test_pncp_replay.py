@@ -1,6 +1,8 @@
 import hashlib
 import json
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import closing
@@ -69,3 +71,15 @@ class PncpReplayTests(unittest.TestCase):
                 load_once(con, changed)
             result = con.execute("SELECT id FROM records ORDER BY id").fetchall()
             self.assertEqual([row[0] for row in result], sorted(original))
+
+    def test_cli_does_not_expose_private_paths(self):
+        missing = self.raw.with_name("arquivo-privado-inexistente.json")
+        completed = subprocess.run(
+            [sys.executable, "-m", "worker.pncp_replay", "--raw", str(missing),
+             "--expected-sha256", self.digest],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(completed.returncode, 1)
+        self.assertIn("não foi possível ler", completed.stderr)
+        self.assertNotIn(str(missing), completed.stderr)
+        self.assertEqual(completed.stdout, "")

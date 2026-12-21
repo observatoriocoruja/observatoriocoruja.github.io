@@ -2,6 +2,8 @@ name: Surface pilot CI
 on:
   workflow_dispatch:
   push:
+    branches: [feat/surface-saas-pilot, feat/surface-lote-reprodutivel]
+  pull_request:
     branches: [feat/surface-saas-pilot]
 permissions:
   contents: read

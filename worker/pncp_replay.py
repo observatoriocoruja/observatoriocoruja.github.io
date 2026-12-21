@@ -116,8 +116,13 @@ def main():
     args = parser.parse_args()
     try:
         report = replay(args.raw, args.expected_sha256, args.snapshot)
-    except (ValueError, OSError, sqlite3.Error) as exc:
-        # JSON and SQLite diagnostics need not expose any archived payload.
+    except OSError:
+        parser.exit(1, "Check PNCP falhou: não foi possível ler a entrada ou referência.\n")
+    except sqlite3.Error:
+        parser.exit(1, "Check PNCP falhou: operação SQLite não concluída.\n")
+    except (json.JSONDecodeError, UnicodeError):
+        parser.exit(1, "Check PNCP falhou: entrada ou referência não está em JSON UTF-8 válido.\n")
+    except ValueError as exc:
         parser.exit(1, f"Check PNCP falhou: {exc}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
 
