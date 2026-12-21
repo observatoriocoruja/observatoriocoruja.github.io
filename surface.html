@@ -71,13 +71,13 @@ const scope = document.getElementById('scope');
 const results = document.getElementById('results');
 const status = document.getElementById('status');
 const empty = document.getElementById('empty');
+const defaultCategory = category.value;
 
 function normalize(value) {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
-function refreshScopes() {
-  const selected = scope.value;
+function refreshScopes(selected = scope.value) {
   const options = [...new Set(records[category.value].map(record => record.scope).filter(Boolean))];
   options.sort((left, right) => left.localeCompare(right, 'pt-BR'));
   scope.replaceChildren(new Option('Todas', ''), ...options.map(value => new Option(value, value)));
@@ -141,13 +141,56 @@ function render() {
   empty.hidden = matching.length !== 0;
 }
 
-category.addEventListener('change', () => { refreshScopes(); render(); });
-scope.addEventListener('change', render);
-query.addEventListener('input', render);
-form.addEventListener('submit', event => { event.preventDefault(); render(); });
-form.addEventListener('reset', () => setTimeout(() => { refreshScopes(); render(); }, 0));
-refreshScopes();
-render();
+function restoreFilters() {
+  const params = new URLSearchParams(location.search);
+  const requestedCategory = params.get('category');
+  const selectedCategory = Array.from(category.options).some(option => option.value === requestedCategory)
+    ? requestedCategory : defaultCategory;
+  const selectedScope = params.get('scope') ?? '';
+  const search = params.get('q') ?? '';
+  if (scope.options.length && category.value === selectedCategory && scope.value === selectedScope && query.value === search) return;
+
+  category.value = selectedCategory;
+  query.value = search;
+  refreshScopes(selectedScope);
+  render();
+}
+
+function updateFilters() {
+  const url = new URL(location.href);
+  const filters = {
+    category: category.value === defaultCategory ? '' : category.value,
+    scope: scope.value,
+    q: query.value,
+  };
+  for (const [name, value] of Object.entries(filters)) {
+    if (value) url.searchParams.set(name, value);
+    else url.searchParams.delete(name);
+  }
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
+  render();
+}
+
+category.addEventListener('change', () => {
+  refreshScopes();
+  updateFilters();
+});
+scope.addEventListener('change', updateFilters);
+query.addEventListener('input', updateFilters);
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  updateFilters();
+});
+form.addEventListener('reset', event => {
+  event.preventDefault();
+  category.value = defaultCategory;
+  query.value = '';
+  refreshScopes('');
+  updateFilters();
+});
+window.addEventListener('popstate', restoreFilters);
+window.addEventListener('pageshow', restoreFilters);
+restoreFilters();
 </script>
 </body>
 </html>
