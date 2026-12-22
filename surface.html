@@ -10,10 +10,12 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}a{color:var(--teal);text-underline-offset:.18em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a26500;outline-offset:3px}[hidden]{display:none!important}.shell{width:min(100% - 2rem,68rem);margin-inline:auto}.skip{position:absolute;left:.5rem;top:-8rem;background:#fff;padding:.6rem}.skip:focus{top:.5rem;z-index:3}.mast{background:var(--navy);color:var(--white);padding:3rem 0 3.25rem;border-bottom:4px solid var(--accent)}.mast p{max-width:45rem}.eyebrow{font-weight:750;color:var(--accent);font-size:.875rem;text-transform:uppercase;letter-spacing:.12em;margin:0}.mast h1{margin:.1rem 0 .65rem;font-size:clamp(2.7rem,9vw,5rem);line-height:1.04;letter-spacing:-.065em}.mast .intro{color:#dfedee;margin:.6rem 0 1.35rem}.nav{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}.nav a{color:#fff;font-weight:650}.nav .primary{color:var(--ink);background:var(--accent);text-decoration:none;padding:.52rem .9rem;border-radius:.4rem}.content{padding:1.65rem 0 2rem;display:grid;gap:1.25rem}.panel{padding:clamp(1rem,4vw,1.7rem);background:var(--white);border:1px solid var(--line);border-radius:.75rem}.panel h2{font-size:clamp(1.55rem,5vw,2.2rem);line-height:1.15;margin:.28rem 0 .55rem;letter-spacing:-.04em}.panel p{margin:.5rem 0}.subtle{color:var(--muted)}.tag{display:inline-block;font-size:.875rem;font-weight:700;padding:.15rem .48rem;border-radius:.25rem;background:#e1efed;color:#07514d}.controls{display:grid;grid-template-columns:1.15fr 2fr 1fr auto;gap:.65rem;align-items:end;margin:1.1rem 0}.field{display:grid;gap:.25rem;min-width:0}.field span{font-weight:650;font-size:.875rem}input,select,button{min-height:2.75rem;font:inherit;color:var(--ink);border-radius:.42rem;border:1px solid #91a7a8;background:#fff;padding:.42rem .6rem}input,select{min-width:0;width:100%}button{cursor:pointer;font-weight:650}button:hover{background:#e4efed}.results{list-style:none;padding:0;margin:.6rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.result{border:1px solid var(--line);border-radius:.5rem;padding:.85rem;overflow-wrap:anywhere}.result h3{font-size:1.025rem;line-height:1.35;margin:.2rem 0}.result p{margin:.35rem 0}.result a{display:inline-block;margin:.25rem .6rem .1rem 0;font-weight:650}.compare{margin:.85rem 0;border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:anywhere}.compare th,.compare td{border-bottom:1px solid var(--line);text-align:left;padding:.65rem .55rem;vertical-align:top}.compare thead{background:#e9f2f1}.compare th:first-child{width:26%}.comparison-links{display:flex;gap:1rem;flex-wrap:wrap}.comparison-links a{font-weight:650}.foot{color:var(--muted);padding:0 0 2rem}.status{font-weight:650}.empty{padding:.7rem;border:1px dashed var(--line);border-radius:.5rem}
 @media(max-width:46rem){
   .mast{padding:2rem 0}.content,.controls,.results{display:block}.content>.panel+.panel,.results>li+li{margin-top:.75rem}.controls>*{margin-bottom:.65rem}.controls button{width:100%}
+  .lookup-controls{display:block}.lookup-controls>*{margin-bottom:.65rem}.lookup-controls button{width:100%}.lookup-result dl{display:block}.lookup-result dt{margin-top:.45rem}.lookup-links{display:grid;gap:.65rem}
   .compare,.compare tbody,.compare tr,.compare th,.compare td{display:block}.compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .compare tbody tr{border:1px solid var(--line);border-radius:.45rem;margin-top:.6rem;padding:.6rem .7rem}.compare th:first-child{width:auto}.compare th,.compare td{padding:.22rem 0;border:0}.compare td+td{margin-top:.35rem}.compare td::before{content:attr(data-source);display:block;color:var(--muted);font-size:.875rem;font-weight:700}.comparison-links{display:grid;gap:.65rem}
 }@media(max-width:26rem){.shell{width:calc(100% - 1.25rem)}}
 #pncp-search{font-weight:650}
+.pncp-lookup{margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:.55rem;background:#f7fbfa}.pncp-lookup h3{margin:0 0 .35rem;font-size:1.1rem}.lookup-controls{display:grid;grid-template-columns:1fr auto;gap:.65rem;align-items:end}.lookup-result{margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--line)}.lookup-result dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem .8rem;margin:.65rem 0}.lookup-result dt{font-weight:700}.lookup-result dd{margin:0;overflow-wrap:anywhere}.lookup-links{display:flex;gap:1rem;flex-wrap:wrap}.lookup-links a{font-weight:650}
 #conferencia summary{cursor:pointer;font-size:1.1rem;font-weight:700}
 #conferencia summary:focus-visible{outline:3px solid #a26500;outline-offset:3px}
 #conferencia[open] summary{margin-bottom:1rem}
@@ -36,6 +38,21 @@
 <label class="field"><span>Abrangência</span><select id="scope"></select></label>
 <button type="reset">Limpar</button>
 </form>
+<section class="pncp-lookup" aria-labelledby="consulta-numero-titulo">
+<h3 id="consulta-numero-titulo">Consultar número PNCP</h3>
+<p class="subtle">Informe o número de controle completo. A consulta é feita diretamente na API pública oficial do PNCP.</p>
+<form class="lookup-controls" id="pncp-number-form">
+<label class="field"><span>Número de controle PNCP</span><input id="pncp-number" inputmode="text" autocomplete="off" placeholder="01567601000143-1-000365/2026" aria-describedby="pncp-number-help"></label>
+<button type="submit">Consultar número</button>
+</form>
+<p id="pncp-number-help" class="subtle">Formato: CNPJ-1-sequencial/ano.</p>
+<p id="pncp-number-status" class="status" role="status" aria-live="polite"></p>
+<article id="pncp-number-result" class="lookup-result" hidden aria-labelledby="pncp-number-result-title">
+<h3 id="pncp-number-result-title"></h3>
+<dl id="pncp-number-fields"></dl>
+<div class="lookup-links"><a id="pncp-number-page" href="">Abrir ficha oficial</a><a id="pncp-number-json" href="">Abrir JSON oficial</a></div>
+</article>
+</section>
 <p><a id="pncp-search" href="https://pncp.gov.br/app/editais?pagina=1">Pesquisar no PNCP</a></p>
 <p id="status" class="status" role="status"></p>
 <p id="empty" class="empty" hidden>Nenhum resultado. Tente outro termo ou limpe os filtros.</p>
@@ -79,6 +96,14 @@ const status = document.getElementById('status');
 const empty = document.getElementById('empty');
 const pncpSearch = document.getElementById('pncp-search');
 const example = document.getElementById('conferencia');
+const numberForm = document.getElementById('pncp-number-form');
+const numberInput = document.getElementById('pncp-number');
+const numberStatus = document.getElementById('pncp-number-status');
+const numberResult = document.getElementById('pncp-number-result');
+const numberResultTitle = document.getElementById('pncp-number-result-title');
+const numberFields = document.getElementById('pncp-number-fields');
+const numberPage = document.getElementById('pncp-number-page');
+const numberJson = document.getElementById('pncp-number-json');
 const defaultCategory = category.value;
 
 function normalize(value) {
@@ -154,6 +179,66 @@ function render() {
   empty.hidden = matching.length !== 0;
 }
 
+function pncpParts(value) {
+  const match = /^(\d{14})-1-(\d{1,6})\/(\d{4})$/.exec(value.trim());
+  if (!match) return null;
+  return { cnpj: match[1], sequence: String(Number(match[2])), year: match[3] };
+}
+
+function addLookupField(label, value) {
+  if (value === undefined || value === null || value === '') return;
+  numberFields.append(makeElement('dt', label), makeElement('dd', String(value)));
+}
+
+async function lookupPncpNumber(event) {
+  event.preventDefault();
+  const parts = pncpParts(numberInput.value);
+  numberResult.hidden = true;
+  numberFields.replaceChildren();
+  if (!parts) {
+    numberStatus.textContent = 'Número inválido. Use o formato CNPJ-1-sequencial/ano.';
+    numberInput.focus();
+    return;
+  }
+
+  const apiUrl = 'https://pncp.gov.br/api/consulta/v1/orgaos/' + parts.cnpj + '/compras/' + parts.year + '/' + parts.sequence;
+  const pageUrl = 'https://pncp.gov.br/app/editais/' + parts.cnpj + '/' + parts.year + '/' + parts.sequence;
+  numberStatus.textContent = 'Consultando a fonte oficial…';
+
+  try {
+    const response = await fetch(apiUrl, { headers: { Accept: 'application/json' } });
+    if (response.status === 404) {
+      numberStatus.textContent = 'O PNCP não encontrou esse número.';
+      return;
+    }
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+    const estimate = typeof data.valorTotalEstimado === 'number' ? currency.format(data.valorTotalEstimado) : '';
+    const location = [data.unidadeOrgao?.municipioNome, data.unidadeOrgao?.ufSigla].filter(Boolean).join('/');
+    const publication = data.dataPublicacaoPncp?.split('-').reverse().join('/');
+
+    numberResultTitle.textContent = data.numeroControlePNCP || numberInput.value.trim();
+    addLookupField('Órgão', data.orgaoEntidade?.razaoSocial);
+    addLookupField('Compra', [data.modalidadeNome, data.numeroCompra && 'nº ' + data.numeroCompra + '/' + data.anoCompra].filter(Boolean).join(' · '));
+    addLookupField('Processo', data.processo);
+    addLookupField('Publicação no PNCP', publication);
+    addLookupField('Município', location);
+    addLookupField('Objeto', data.objetoCompra);
+    addLookupField('Valor estimado', estimate);
+    numberPage.href = pageUrl;
+    numberJson.href = apiUrl;
+    numberResult.hidden = false;
+    numberStatus.textContent = 'Consulta oficial concluída.';
+  } catch (error) {
+    numberStatus.textContent = 'Não foi possível consultar o PNCP agora. Use a ficha oficial abaixo.';
+    numberResultTitle.textContent = numberInput.value.trim();
+    numberPage.href = pageUrl;
+    numberJson.href = apiUrl;
+    numberResult.hidden = false;
+  }
+}
+
 function restoreFilters() {
   const params = new URLSearchParams(location.search);
   const requestedCategory = params.get('category');
@@ -188,6 +273,7 @@ function openExampleFromUrl() {
   if (location.hash === '#conferencia') example.open = true;
 }
 
+numberForm.addEventListener('submit', lookupPncpNumber);
 category.addEventListener('change', () => {
   refreshScopes();
   updateFilters();
