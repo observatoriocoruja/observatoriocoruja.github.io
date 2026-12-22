@@ -207,8 +207,8 @@ async function lookupPncpNumber(event) {
 
   try {
     const response = await fetch(apiUrl, { headers: { Accept: 'application/json' } });
-    if (response.status === 404) {
-      numberStatus.textContent = 'O PNCP não encontrou esse número.';
+    if (response.status === 400 || response.status === 404) {
+      numberStatus.textContent = 'O PNCP não encontrou ou rejeitou esse número.';
       return;
     }
     if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -216,7 +216,7 @@ async function lookupPncpNumber(event) {
     const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
     const estimate = typeof data.valorTotalEstimado === 'number' ? currency.format(data.valorTotalEstimado) : '';
     const location = [data.unidadeOrgao?.municipioNome, data.unidadeOrgao?.ufSigla].filter(Boolean).join('/');
-    const publication = data.dataPublicacaoPncp?.split('-').reverse().join('/');
+    const publication = data.dataPublicacaoPncp?.slice(0, 10).split('-').reverse().join('/');
 
     numberResultTitle.textContent = data.numeroControlePNCP || numberInput.value.trim();
     addLookupField('Órgão', data.orgaoEntidade?.razaoSocial);
