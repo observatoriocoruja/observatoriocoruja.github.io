@@ -14,7 +14,45 @@ p{font-size:1.02rem;line-height:1.7;color:#d0d0d2}
 hr{border:0;background:#876d32;height:1px;width:80px;margin:30px auto}
 .quote{color:#f5d588;font-weight:700}footer{color:#aaaab0;font-size:.9rem;margin-top:42px;line-height:1.6}
 a{color:#ffd676}.actions{margin:28px 0}.button{display:inline-block;padding:.78rem 1.05rem;border:1px solid #ffd676;border-radius:.5rem;background:#f5c33c;color:#17130a;text-decoration:none;font-weight:800}.button:hover{background:#ffd676}.button:focus-visible{outline:3px solid #fff;outline-offset:4px}.actions small{display:block;margin-top:.65rem;color:#bcb7ab;letter-spacing:0;text-transform:none;font-weight:500}
+
+/* Homenagem de fim de ano — isolada da página institucional. */
+.toca-fim #toca-temporaria{display:none}
+html:not(.toca-fim) body{display:block;padding:0}
+html:not(.toca-fim) body>main{margin:0 auto; padding:76px 24px}
+#toca-temporaria{--gold:#f5c33c;--muted:#bab8b2;min-height:100svh;padding:clamp(18px,4vw,58px);background:radial-gradient(ellipse at 82% 15%,#14273b 0,transparent 55%),#0b0d11;border-bottom:1px solid #34302a;display:grid;align-content:center}
+.toca-shell{max-width:1280px;width:100%;margin:auto}
+.toca-header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:clamp(24px,4vw,48px)}
+.toca-brand{display:flex;align-items:center;gap:12px;color:#f6f1e8;font-size:.84rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;text-decoration:none}
+.toca-eyes{font-size:2.15rem;color:var(--gold);letter-spacing:-.16em;line-height:1;padding-right:.16em;text-shadow:0 0 20px #dca42455}
+.toca-header a:last-child{font-size:.83rem;color:#e9d9b0;text-underline-offset:5px}
+.toca-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(26px,5vw,80px)}
+.toca-scene{margin:0;position:relative;overflow:hidden;border:1px solid #80663a77;border-radius:clamp(14px,2vw,26px);box-shadow:0 18px 75px #0006;background:#111923}
+.toca-scene img{display:block;width:100%;height:auto}
+.toca-copy{min-width:0}
+.toca-kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.15em;font-size:.76rem;font-weight:750;margin:0 0 14px}
+.toca-title{font-family:Georgia,'Times New Roman',serif;color:#fff8e7;font-size:clamp(2.7rem,5.2vw,5.4rem);letter-spacing:-.055em;line-height:1.01;font-weight:400;margin:0 0 22px;text-wrap:balance}
+.toca-title span{color:#f3c86b}
+.toca-copy p{line-height:1.65;color:#dbd7cf;max-width:46ch;margin:0 0 16px;font-size:clamp(1rem,1.4vw,1.16rem)}
+.toca-copy .toca-wishes{color:#f2dba7;font-weight:650}
+.toca-copy .toca-kicker{font-size:.76rem;color:var(--gold)}
+.toca-contact{margin-top:29px;padding-top:23px;border-top:1px solid #8f75413f}
+.toca-contact label{display:block;color:#f5e4c3;font-size:.88rem;font-weight:650;margin-bottom:9px}
+.toca-contact textarea{display:block;width:100%;resize:vertical;min-height:60px;max-height:190px;border:1px solid #786b4e;border-radius:10px;padding:12px;background:#13171d;color:#fff;font:inherit;line-height:1.45}
+.toca-contact textarea::placeholder{color:#b8b4ab}
+.toca-contact .toca-buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.toca-send{background:var(--gold);color:#161208;padding:12px 18px;border:0;border-radius:8px;font:inherit;font-size:.92rem;font-weight:750;cursor:pointer}
+.toca-send:hover{background:#ffd676}
+.toca-email{font-size:.82rem;color:#e8c982;overflow-wrap:anywhere;text-underline-offset:3px}
+#toca-temporaria a:focus-visible,#toca-temporaria button:focus-visible,#toca-temporaria textarea:focus-visible{outline:3px solid #f5c33c;outline-offset:4px}
+.toca-note{font-size:.75rem!important;color:var(--muted)!important;margin:10px 0 0!important;line-height:1.5!important}
+.toca-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:clamp(28px,4vw,48px);border-top:1px solid #ffffff16;padding-top:16px;color:#b9b5ac;font-size:.78rem}
+.toca-bottom a{color:#f1d18b;text-underline-offset:4px}
+@media(max-width:780px){#toca-temporaria{padding:22px 20px 27px;min-height:auto}.toca-grid{grid-template-columns:1fr;gap:24px}.toca-scene{grid-row:1}.toca-header{margin-bottom:20px}.toca-title{font-size:clamp(2.65rem,9.4vw,4rem)}.toca-bottom{flex-wrap:wrap}.toca-brand{font-size:.7rem;letter-spacing:.07em}.toca-header a:last-child{font-size:.77rem}.toca-eyes{font-size:1.85rem}}
+@media(max-width:360px){.toca-header{align-items:flex-start;flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
 </style>
+<script>if(Date.now()>=Date.parse('2027-01-01T00:00:00-03:00'))document.documentElement.classList.add('toca-fim');</script>
 <link rel="canonical" href="https://observatoriocoruja.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Observatório da Coruja">
@@ -23,7 +61,55 @@ a{color:#ffd676}.actions{margin:28px 0}.button{display:inline-block;padding:.78r
 <meta property="og:url" content="https://observatoriocoruja.com.br/">
 <meta property="og:locale" content="pt_BR">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Observatório Coruja — Independência para investigar","url":"https://observatoriocoruja.com.br/","description":"Observatório Coruja: iniciativa independente de pesquisa, cidadania e reflexão crítica apoiada por IA.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Observatório da Coruja","url":"https://observatoriocoruja.com.br/"}}</script>
-</head><body><main>
+</head><body>
+<section id="toca-temporaria" aria-labelledby="toca-titulo">
+  <div class="toca-shell">
+    <header class="toca-header">
+      <a class="toca-brand" href="#observatorio"><span aria-hidden="true" class="toca-eyes">◉ ◉</span> Observatório da Coruja</a>
+      <a href="#observatorio">Acessar o Observatório ↓</a>
+    </header>
+    <div class="toca-grid">
+      <div class="toca-copy">
+        <p class="toca-kicker">Boas festas · 2026 — 2027</p>
+        <h2 class="toca-title" id="toca-titulo">A Coruja sai da toca <span>em 2027.</span></h2>
+        <p>Por enquanto, a Coruja e o Filhote recolhem-se em sua toca para renovar as forças. A noite é de descanso. O olhar continua atento.</p>
+        <p class="toca-wishes">Feliz Natal e um Ano-Novo de paz, saúde, equidade e novas oportunidades!</p>
+        <p>Que a curiosidade ilumine caminhos e que o conhecimento encontre portas abertas.</p>
+        <div class="toca-contact">
+          <form id="toca-form" action="mailto:observatoriocoruja@gmail.com" method="post" enctype="text/plain">
+            <label for="toca-message">Deixe sua mensagem para a Coruja</label>
+            <textarea id="toca-message" name="Mensagem" placeholder="Escreva aqui sua mensagem…" rows="2" maxlength="3000" required></textarea>
+            <div class="toca-buttons">
+              <button class="toca-send" type="submit">Abrir e-mail para enviar</button>
+              <a class="toca-email" href="mailto:observatoriocoruja@gmail.com">observatoriocoruja@gmail.com</a>
+            </div>
+            <p class="toca-note">A mensagem será aberta no seu aplicativo de e-mail. Nada é armazenado no site.</p>
+          </form>
+        </div>
+      </div>
+      <figure class="toca-scene">
+        <img src="./coruja-toca-2027.webp" width="1448" height="1086" alt="Uma coruja de olhos dourados protege seu filhote dentro de uma toca na árvore, sob a lua cheia." fetchpriority="high" decoding="async">
+      </figure>
+    </div>
+    <div class="toca-bottom"><span>Independência para investigar. Sabedoria para recomeçar.</span><a href="./surface.html">Explorar o Surface Live ↗</a></div>
+  </div>
+</section>
+<script>
+(function(){
+  const end = Date.parse('2027-01-01T00:00:00-03:00');
+  const remaining = end - Date.now();
+  function finish(){document.documentElement.classList.add('toca-fim');}
+  if(remaining <= 0) finish(); else if(remaining <= 2147483647) setTimeout(finish, remaining);
+  const form = document.getElementById('toca-form');
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    const message = document.getElementById('toca-message').value.trim();
+    if(!message) return;
+    window.location.href='mailto:observatoriocoruja@gmail.com?subject='+encodeURIComponent('Mensagem ao Observatório da Coruja')+'&body='+encodeURIComponent(message);
+  });
+})();
+</script>
+<main id="observatorio">
 <div class="logo" aria-hidden="true">◉ ◉</div><small>Observatório Coruja</small>
 <h1>Independência para investigar.</h1>
 <p class="lead">Uma iniciativa independente de pesquisa, reflexão crítica e cidadania, apoiada por inteligência artificial.</p>
