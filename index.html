@@ -51,6 +51,37 @@ html:not(.toca-fim) body>main{margin:0 auto; padding:76px 24px}
 @media(max-width:360px){.toca-header{align-items:flex-start;flex-direction:column;gap:8px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
+
+/* Revisão de arte: uma cena contínua, não uma fotografia em cartão. */
+#toca-temporaria{position:relative;isolation:isolate;overflow:hidden;background:#080b10}
+.toca-shell{position:relative;z-index:1}
+.toca-grid{display:block;max-width:570px}
+.toca-scene{position:absolute;inset:0;z-index:0;margin:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;background:#080b10;pointer-events:none}
+.toca-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:75% center}
+.toca-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,13,.94) 0%,rgba(5,8,13,.79) 29%,rgba(5,8,13,.43) 47%,transparent 67%),linear-gradient(0deg,#080b10 0%,rgba(8,11,16,.40) 12%,transparent 30%,transparent 85%,rgba(8,11,16,.35) 100%)}
+.toca-header a:last-child{color:#fff0c9;text-shadow:0 1px 8px #000}
+.toca-copy{max-width:570px}
+.toca-copy p{color:#e0ded8}
+.toca-copy .toca-wishes{color:#f6d990}
+.toca-contact textarea{background:rgba(14,18,24,.88)}
+.toca-bottom{border-color:#d5b96d35}
+.toca-bottom a{text-shadow:0 1px 8px #000}
+.owl-symbol{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.025em;letter-spacing:normal;line-height:.85;padding:0}
+.owl-symbol .owl-eye-pair{display:flex;align-items:center;gap:.07em;letter-spacing:normal;white-space:nowrap}
+.owl-symbol .owl-beak{display:block;width:.28em;height:.28em;border-bottom:.08em solid currentColor;border-right:.08em solid currentColor;transform:rotate(45deg);margin-top:-.015em;margin-bottom:.07em;color:inherit}
+.logo{display:flex;justify-content:center;margin:0 auto 16px;letter-spacing:0}
+@media(max-width:780px){
+  #toca-temporaria{padding:20px 20px 27px;background:#080b10}
+  .toca-header{position:relative;z-index:2}
+  .toca-scene{height:clamp(340px,108vw,590px);bottom:auto}
+  .toca-scene img{object-position:88% center}
+  .toca-scene::after{background:linear-gradient(180deg,rgba(5,8,13,.75) 0%,rgba(5,8,13,.08) 18%,transparent 44%,rgba(8,11,16,.22) 67%,#080b10 100%)}
+  .toca-grid{margin-top:clamp(235px,75vw,440px);max-width:none}
+  .toca-copy{max-width:none}
+  .toca-title{font-size:clamp(2.55rem,9.5vw,4rem)}
+}
+@media(max-width:360px){.toca-scene{height:380px}.toca-grid{margin-top:235px}}
+
 </style>
 <script>if(Date.now()>=Date.parse('2027-01-01T00:00:00-03:00'))document.documentElement.classList.add('toca-fim');</script>
 <link rel="canonical" href="https://observatoriocoruja.com.br/">
@@ -63,9 +94,12 @@ html:not(.toca-fim) body>main{margin:0 auto; padding:76px 24px}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Observatório Coruja — Independência para investigar","url":"https://observatoriocoruja.com.br/","description":"Observatório Coruja: iniciativa independente de pesquisa, cidadania e reflexão crítica apoiada por IA.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Observatório da Coruja","url":"https://observatoriocoruja.com.br/"}}</script>
 </head><body>
 <section id="toca-temporaria" aria-labelledby="toca-titulo">
+  <figure class="toca-scene">
+        <img src="./coruja-toca-identidade-2027.webp" width="1672" height="941" alt="A Coruja preta de olhos dourados e o Filhote preto de olhos verdes repousam juntos na toca, sob a lua cheia." fetchpriority="high" decoding="async">
+      </figure>
   <div class="toca-shell">
     <header class="toca-header">
-      <a class="toca-brand" href="#observatorio"><span aria-hidden="true" class="toca-eyes">◉ ◉</span> Observatório da Coruja</a>
+      <a class="toca-brand" href="#observatorio"><span aria-hidden="true" class="toca-eyes"><span class="owl-symbol"><span class="owl-eye-pair">◉ ◉</span><span class="owl-beak"></span></span></span> Observatório da Coruja</a>
       <a href="#observatorio">Acessar o Observatório ↓</a>
     </header>
     <div class="toca-grid">
@@ -87,9 +121,7 @@ html:not(.toca-fim) body>main{margin:0 auto; padding:76px 24px}
           </form>
         </div>
       </div>
-      <figure class="toca-scene">
-        <img src="./coruja-toca-2027.webp" width="1448" height="1086" alt="Uma coruja de olhos dourados protege seu filhote dentro de uma toca na árvore, sob a lua cheia." fetchpriority="high" decoding="async">
-      </figure>
+      
     </div>
     <div class="toca-bottom"><span>Independência para investigar. Sabedoria para recomeçar.</span><a href="./surface.html">Explorar o Surface Live ↗</a></div>
   </div>
@@ -110,7 +142,7 @@ html:not(.toca-fim) body>main{margin:0 auto; padding:76px 24px}
 })();
 </script>
 <main id="observatorio">
-<div class="logo" aria-hidden="true">◉ ◉</div><small>Observatório Coruja</small>
+<div class="logo" aria-hidden="true"><span class="owl-symbol"><span class="owl-eye-pair">◉ ◉</span><span class="owl-beak"></span></span></div><small>Observatório Coruja</small>
 <h1>Independência para investigar.</h1>
 <p class="lead">Uma iniciativa independente de pesquisa, reflexão crítica e cidadania, apoiada por inteligência artificial.</p>
 <hr>
