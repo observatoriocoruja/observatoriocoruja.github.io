@@ -53,7 +53,8 @@ html:not(.toca-fim) body>main{margin:0 auto; padding:76px 24px}
 
 
 /* Revisão de arte: uma cena contínua, não uma fotografia em cartão. */
-#toca-temporaria{position:relative;isolation:isolate;overflow:hidden;background:#080b10}
+#toca-temporaria{position:relative;isolation:isolate;overflow:hidden;background:#080b10;width:100%;max-width:none;justify-self:stretch}
+html:not(.toca-fim) body{display:block;place-items:normal}
 .toca-shell{position:relative;z-index:1}
 .toca-grid{display:block;max-width:570px}
 .toca-scene{position:absolute;inset:0;z-index:0;margin:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;background:#080b10;pointer-events:none}
