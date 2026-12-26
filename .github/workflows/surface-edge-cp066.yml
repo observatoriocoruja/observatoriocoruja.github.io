@@ -1,0 +1,43 @@
+name: Surface edge evidence CP066
+on:
+  push:
+    branches: [test/surface-auth-cp065]
+    paths: [.github/workflows/surface-edge-cp066.yml]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Read public health once; no credentials
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime,json,re,urllib.error,urllib.request
+          base="https://surface-live-lab-20261217.rafaeel147.workers.dev/health"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          q=urllib.request.Request(base,headers={"Accept":"application/json"})
+          def safe(value):
+              if isinstance(value,(bool,int)): return value
+              if isinstance(value,str) and len(value)<=160 and re.fullmatch(r"[A-Za-z0-9 ._:/-]+",value): return value
+              return None
+          try:
+              try:
+                  with opener.open(q,timeout=10) as res:
+                      status=res.status; headers=res.headers; raw=res.read(100001)
+              except urllib.error.HTTPError as exc:
+                  status=exc.code; headers=exc.headers; raw=exc.read(100001)
+              try:
+                  body=json.loads(raw)
+                  if not isinstance(body,dict): body={}
+              except (ValueError,UnicodeError): body={}
+              result={"http":status,"timestamp_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"cf_ray":safe(headers.get("cf-ray")),"server":safe(headers.get("server")),"status_ok":body.get("status")=="ok"}
+              for key in ("error_code","error_name","error_category","ray_id","cloudflare_error","owner_action_required","retryable"):
+                  result[key]=safe(body.get(key))
+              print("CP066_EVIDENCE="+json.dumps(result,sort_keys=True),flush=True)
+          except urllib.error.URLError as exc:
+              print("CP066_EVIDENCE="+json.dumps({"transport_error":type(exc.reason).__name__}),flush=True)
+          PY
