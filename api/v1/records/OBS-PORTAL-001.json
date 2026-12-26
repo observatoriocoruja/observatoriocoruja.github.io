@@ -1,0 +1,19 @@
+{
+  "schema": "coruja.record.v1",
+  "id": "OBS-PORTAL-001",
+  "title": "Registro da versão original do portal",
+  "status": "CONFIRMADO NO CÓDIGO",
+  "date_checked": "2026-12-16",
+  "source": {
+    "url": "https://github.com/observatoriocoruja/observatoriocoruja.github.io/blob/70703b6af692cef58cd18b9b22ba186912d0e865/index.html",
+    "commit": "70703b6af692cef58cd18b9b22ba186912d0e865",
+    "git_blob_sha1": "8e06a124a9ca1273d2ed6ff196589dd86a7363a3"
+  },
+  "observation": "Arquivo index.html da branch main contém página institucional original, sem bancada de investigação.",
+  "limits": [
+    "Consulta de código à fonte GitHub, não medição independente de HTTP ou DNS.",
+    "Git blob SHA-1 não é SHA-256 de arquivo.",
+    "Registro não comprova operação autônoma de agentes."
+  ],
+  "citation": "Observatório da Coruja. Registro OBS-PORTAL-001, 16/12/2026. Fonte: repositório público."
+}
