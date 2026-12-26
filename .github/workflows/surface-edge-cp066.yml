@@ -19,7 +19,7 @@ jobs:
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,*a,**k): return None
           opener=urllib.request.build_opener(NoRedirect())
-          q=urllib.request.Request(base,headers={"Accept":"application/json"})
+          q=urllib.request.Request(base,headers={"Accept":"application/json","User-Agent":"SurfaceLive/0.1 (Observatorio da Coruja; authorized API diagnostic; https://observatoriocoruja.com.br/)"})
           def safe(value):
               if isinstance(value,(bool,int)): return value
               if isinstance(value,str) and len(value)<=160 and re.fullmatch(r"[A-Za-z0-9 ._:/-]+",value): return value
