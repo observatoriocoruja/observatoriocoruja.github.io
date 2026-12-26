@@ -1,0 +1,148 @@
+name: Surface auth CP065
+on:
+  push:
+    branches: [test/surface-auth-cp065]
+    paths: [.github/workflows/surface-auth-cp065.yml]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Public preflight and local ephemeral credential
+        id: gen
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,secrets,urllib.request,urllib.error
+          from pathlib import Path
+          base="https://surface-live-lab-20261217.rafaeel147.workers.dev"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              try:
+                  with opener.open(urllib.request.Request(base+path,headers={"Accept":"application/json"}),timeout=10) as r:
+                      return r.status,json.loads(r.read(1000001))
+              except urllib.error.HTTPError as e:
+                  return e.code,json.loads(e.read(1000001))
+          status,health=get("/health")
+          assert status==200 and health.get("status")=="ok"
+          status,caps=get("/surface/v1/capabilities")
+          assert status==200 and set(caps["resources"])=={"apis","evidence","procurements"} and caps["outbound_network"] is False
+          status,body=get("/surface/v1/query?resource=apis&limit=1")
+          assert status==401 and body.get("error")=="invalid_credentials"
+          p=Path(os.environ["RUNNER_TEMP"])/"surface-cp065"
+          p.mkdir(mode=0o700)
+          token="sfp_"+secrets.token_urlsafe(32)
+          assert len(token)==47
+          fd=os.open(p/"credential",os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+          with os.fdopen(fd,"w") as f: f.write(token)
+          digest=hashlib.sha256(token.encode()).hexdigest()
+          (p/"enrollment.json").write_text(json.dumps({"sha256":digest,"run_id":os.environ["GITHUB_RUN_ID"],"client_id":"surface-cp065-"+os.environ["GITHUB_RUN_ID"],"validity_seconds":1800}))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f: f.write("digest="+digest+"\n")
+          print("Public preflight: health OK, capabilities OK, anonymous query rejected (401).")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: enrollment-cp065-${{ steps.gen.outputs.digest }}
+          path: ${{ runner.temp }}/surface-cp065/enrollment.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Registration window
+        run: sleep 120
+      - name: Authenticated queries and full payload parity
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error,time,hashlib
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"surface-cp065"
+          token=(p/"credential").read_text()
+          base="https://surface-live-lab-20261217.rafaeel147.workers.dev"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          results={"run_id":os.environ["GITHUB_RUN_ID"],"checks":[],"ok":False}
+          def get(path,check,expected=200):
+              started=time.monotonic()
+              req=urllib.request.Request(base+path,headers={"Accept":"application/json","Authorization":"Bearer "+token})
+              try:
+                  with opener.open(req,timeout=10) as r:
+                      status=r.status; raw=r.read(1000001); timing=r.headers.get("Server-Timing")
+              except urllib.error.HTTPError as e:
+                  status=e.code; raw=e.read(1000001); timing=None
+              entry={"check":check,"http":status,"elapsed_ms":round((time.monotonic()-started)*1000),"sha256":hashlib.sha256(raw).hexdigest()}
+              results["checks"].append(entry)
+              assert len(raw)<=1000000 and status==expected,check
+              data=json.loads(raw)
+              entry["request_id"]=data.get("request_id")
+              entry["server_timing"]=timing
+              return data,entry
+          try:
+              expected=json.loads(Path("api/surface/snapshot.json").read_text())
+              runtime={}
+              for resource,rows in expected.items():
+                  data,e=get("/surface/v1/query?resource="+resource+"&limit=100&offset=0",resource)
+                  assert data["schema"]=="surface.query.v1" and data["mode"]=="closed_experiment" and data["resource"]==resource and data["external_request"] is False
+                  assert data["provenance"]["snapshot_sha256"]=="58344abdbcd95a40e4c8a38d90eeb9e356c50db2be552663866cd7fbebb3e967"
+                  actual={x["id"]:x for x in data["items"]}; want={x["id"]:x for x in rows}
+                  assert data["total"]==len(rows) and len(actual)==len(rows) and set(actual)==set(want)
+                  diff=[i for i in sorted(want) if actual[i]!=want[i]]
+                  e.update(total=data["total"],id_parity=True,payload_parity=not diff,mismatched_count=len(diff))
+                  runtime[resource]=actual
+              d,e=get("/surface/v1/query?resource=apis&limit=1&offset=1","pagination")
+              assert d["total"]==len(runtime["apis"]) and len(d["items"])==1 and d["items"][0]==runtime["apis"][sorted(runtime["apis"])[1]]
+              d,e=get("/surface/v1/query?resource=invalid","invalid_resource",400)
+              assert d.get("error")=="invalid_query"
+              data,e=get("/surface/v1/usage","usage")
+              assert data["usage"]["calls"]==5 and data["usage"]["remaining"]==95
+              e["calls"]=data["usage"]["calls"]
+              results["ok"]=all(x.get("payload_parity",True) for x in results["checks"])
+          except Exception as exc:
+              results["error_type"]=type(exc).__name__
+          finally:
+              (p/"result.json").write_text(json.dumps(results,indent=2))
+              print(json.dumps(results))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.gen.outcome == 'success'
+        with:
+          name: result-cp065-${{ github.run_id }}
+          path: ${{ runner.temp }}/surface-cp065/result.json
+          retention-days: 1
+          if-no-files-found: warn
+      - name: Revocation window
+        if: always() && steps.gen.outcome == 'success'
+        run: sleep 120
+      - name: Confirm revocation and remove local secret
+        if: always() && steps.gen.outcome == 'success'
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"surface-cp065"
+          revoked=False
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k): return None
+          try:
+              token=(p/"credential").read_text()
+              req=urllib.request.Request("https://surface-live-lab-20261217.rafaeel147.workers.dev/surface/v1/usage",headers={"Authorization":"Bearer "+token})
+              try:
+                  with urllib.request.build_opener(NoRedirect()).open(req,timeout=10) as r: status=r.status
+              except urllib.error.HTTPError as e: status=e.code
+              revoked=status==401
+              print(json.dumps({"revocation_http":status,"revocation_verified":revoked}))
+          finally:
+              (p/"credential").unlink(missing_ok=True)
+          results=json.loads((p/"result.json").read_text())
+          if not (revoked and results["ok"]): raise SystemExit(1)
+          PY
+      - name: Cleanup
+        if: always()
+        run: rm -f "$RUNNER_TEMP/surface-cp065/credential"
