@@ -31,10 +31,13 @@ jobs:
               except urllib.error.HTTPError as e:
                   return e.code,json.loads(e.read(1000001))
           status,health=get("/health")
-          assert status==200 and health.get("status")=="ok"
+          print(json.dumps({"check":"health","http":status,"status_ok":health.get("status")=="ok","response_keys":sorted(health.keys())}),flush=True)
+          assert status==200 and health.get("status")=="ok", "health preflight failed"
           status,caps=get("/surface/v1/capabilities")
+          print(json.dumps({"check":"capabilities","http":status,"response_keys":sorted(caps.keys())}),flush=True)
           assert status==200 and set(caps["resources"])=={"apis","evidence","procurements"} and caps["outbound_network"] is False
           status,body=get("/surface/v1/query?resource=apis&limit=1")
+          print(json.dumps({"check":"anonymous","http":status,"expected_error":body.get("error")=="invalid_credentials"}),flush=True)
           assert status==401 and body.get("error")=="invalid_credentials"
           p=Path(os.environ["RUNNER_TEMP"])/"surface-cp065"
           p.mkdir(mode=0o700)
