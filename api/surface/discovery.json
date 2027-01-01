@@ -1,0 +1,584 @@
+{
+  "schema_id": "surface.discovery.dictionary.v0.1",
+  "status": "candidate_not_deployed",
+  "language": "pt-BR",
+  "version": "0.1.2",
+  "date": "2026-12-26",
+  "purpose": "Agentes descobrem as capacidades, escolhem a fonte e interpretam dados com proveniência. Descrição não concede acesso.",
+  "discovery": {
+    "institution": "Observatório da Coruja",
+    "homepage": "https://observatoriocoruja.com.br/",
+    "human_portal": "https://observatoriocoruja.com.br/surface.html",
+    "worker_base": "https://surface-live-lab-20261217.rafaeel147.workers.dev",
+    "capabilities_path": "/surface/v1/capabilities",
+    "health_path": "/health",
+    "openapi_reference": "https://github.com/observatoriocoruja/observatoriocoruja.github.io/blob/feat/surface-saas-pilot/api/surface/openapi-live.json",
+    "proposed_public_dictionary_path": "/api/surface/discovery.json",
+    "proposed_status": "candidate_not_deployed",
+    "mcp": "planned_not_implemented",
+    "model": "BYOAI",
+    "access_note": "Catálogo estático público; consulta do Worker requer credencial própria do cliente. Nunca incluir token em URL, HTML, log ou manifesto.",
+    "publication_candidate_path": "/api/surface/discovery.json",
+    "openapi_candidate_path": "/api/surface/openapi-live.json",
+    "public_snapshot_path": "/api/surface/snapshot.json",
+    "snapshot_access": "JSON estático, sem autenticação; referência documental, não consulta em tempo real."
+  },
+  "observations": {
+    "portal_snapshot": {
+      "date": "2026-12-16",
+      "counts": {
+        "apis": 15,
+        "evidence": 1,
+        "procurements": 10
+      },
+      "source_blob_sha": "23b3652b912c89bd0230fbd1d77d9829589251a0"
+    },
+    "worker_capabilities": {
+      "observed_on": "2026-12-23",
+      "schema": "surface.pilot.capabilities.v1",
+      "mode": "closed_experiment",
+      "provider_keys_received": false,
+      "outbound_network": false,
+      "resources": [
+        "apis",
+        "evidence",
+        "procurements"
+      ],
+      "limits": {
+        "per_client_day": 100,
+        "per_client_minute": 10,
+        "global_day": 500,
+        "max_page": 100
+      },
+      "mcp": "planned_not_implemented"
+    },
+    "worker_current_authenticated_query": "NÃO DETERMINADO; paridade entre Worker e portal não confirmada."
+  },
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "auth": "none",
+      "meaning": "Prontidão do Worker e metadado D1; não prova completude"
+    },
+    {
+      "method": "GET",
+      "path": "/surface/v1/capabilities",
+      "auth": "none",
+      "meaning": "Modo, recursos, limites e disponibilidade MCP"
+    },
+    {
+      "method": "GET",
+      "path": "/surface/v1/query",
+      "auth": "Bearer de escopo autorizado",
+      "meaning": "Consulta índice reduzido, sem acesso ao vivo a fontes externas"
+    },
+    {
+      "method": "GET",
+      "path": "/surface/v1/usage",
+      "auth": "Bearer de escopo autorizado",
+      "meaning": "Uso do cliente corrente"
+    }
+  ],
+  "query_parameters": {
+    "resource": {
+      "type": "string",
+      "enum": [
+        "apis",
+        "evidence",
+        "procurements"
+      ],
+      "default": "apis",
+      "meaning": "Recurso consultado"
+    },
+    "q": {
+      "type": "string",
+      "maxLength": 160,
+      "meaning": "Busca por substring normalizada (minúscula, sem acentos); não é pesquisa semântica"
+    },
+    "scope": {
+      "type": "string",
+      "maxLength": 160,
+      "meaning": "Filtro exato de escopo"
+    },
+    "topic": {
+      "type": "string",
+      "maxLength": 160,
+      "meaning": "Filtro exato de tema"
+    },
+    "state": {
+      "type": "string",
+      "maxLength": 160,
+      "meaning": "Filtro exato de estado documental"
+    },
+    "source": {
+      "type": "string",
+      "maxLength": 160,
+      "meaning": "Filtro exato de fonte interna; não confundir com source_url; valores disponíveis não confirmados"
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 25,
+      "meaning": "Itens por página"
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 0,
+      "meaning": "Deslocamento; ordenação por id"
+    }
+  },
+  "query_response_fields": {
+    "schema": "surface.query.v1 — versão do envelope",
+    "mode": "closed_experiment — laboratório fechado",
+    "resource": "Recurso solicitado",
+    "source_state": "Classificação documental do conjunto",
+    "total": "Número de registros que correspondem ao filtro no índice, não total da fonte original",
+    "limit": "Tamanho máximo solicitado da página",
+    "offset": "Deslocamento da página",
+    "items": "Registros do índice; contrato público de item ainda genérico no OpenAPI",
+    "external_request": "false — consulta não chama a fonte externa",
+    "notice": "Ressalva de cobertura e validação",
+    "provenance": "Metadados do snapshot; nomes adicionais dependem de D1, snapshot_sha256 confirmado em CP028",
+    "usage": "Consumo de cota; informação restrita ao cliente",
+    "request_id": "UUID de rastreio de requisição, não identificador de conteúdo"
+  },
+  "usage_fields": {
+    "client": "Identificador do cliente; não divulgar publicamente",
+    "day_utc": "Dia de contabilização UTC",
+    "calls": "Chamadas contabilizadas",
+    "daily_limit": "Teto diário por cliente",
+    "remaining": "Saldo diário do cliente, não franquia do ChatGPT",
+    "minute_limit": "Teto por minuto"
+  },
+  "http_status": {
+    "200": "Resposta válida; não certifica veracidade ou completude",
+    "400": "Parâmetro inválido; corrigir antes de repetir",
+    "401": "Credencial inválida/expirada/revogada; solicitar autorização, não contornar",
+    "403": "Origem não permitida no Worker; não expor token no navegador",
+    "404": "Rota não encontrada",
+    "405": "Método não permitido; usar GET autorizado",
+    "429": "Cota excedida ou credencial alterada; respeitar Retry-After e não repetir em loop",
+    "503": "Armazenamento não pronto ou indisponível; registrar e aguardar"
+  },
+  "state_vocab": {
+    "apis": {
+      "documentada": "documentação identificada; não significa acesso ao vivo",
+      "consulta-web": "consulta por site; API não determinada",
+      "condicionado": "acesso sujeito a condições ou cadastro",
+      "em-verificacao": "documentação ou acesso ainda em apuração"
+    },
+    "evidence": {
+      "registro-publicado": "evidência documental do projeto, sem validação externa implícita"
+    },
+    "procurements": {
+      "importado-nao-validado": "metadado coletado, sem validação substantiva"
+    },
+    "worker_source_state": {
+      "documentary_catalog": "catálogo documental de APIs",
+      "published_record_catalog": "catálogo de registros publicados",
+      "imported_not_editorially_validated": "importado, sem validação editorial"
+    }
+  },
+  "pncp_mapping": {
+    "status": "separate_official_lookup_not_worker_live",
+    "fields": [
+      {
+        "source_field": "numeroControlePNCP",
+        "snapshot_field": "id",
+        "meaning": "Identificador; comparação exata"
+      },
+      {
+        "source_field": "orgaoEntidade.razaoSocial",
+        "snapshot_field": null,
+        "meaning": "Nome do órgão; não presente no snapshot"
+      },
+      {
+        "source_field": "modalidadeNome",
+        "snapshot_field": null,
+        "meaning": "Modalidade da compra"
+      },
+      {
+        "source_field": "numeroCompra",
+        "snapshot_field": null,
+        "meaning": "Número da compra; preservar texto"
+      },
+      {
+        "source_field": "anoCompra",
+        "snapshot_field": null,
+        "meaning": "Ano da compra, não necessariamente ano da publicação"
+      },
+      {
+        "source_field": "processo",
+        "snapshot_field": null,
+        "meaning": "Número de processo, preservar formato"
+      },
+      {
+        "source_field": "dataPublicacaoPncp",
+        "snapshot_field": "publication_date",
+        "meaning": "Somente a data coincide; preservar timestamp oficial quando disponível"
+      },
+      {
+        "source_field": "unidadeOrgao.municipioNome",
+        "snapshot_field": null,
+        "meaning": "Nome do município"
+      },
+      {
+        "source_field": "unidadeOrgao.ufSigla",
+        "snapshot_field": null,
+        "meaning": "UF da unidade"
+      },
+      {
+        "source_field": "objetoCompra",
+        "snapshot_field": null,
+        "meaning": "Objeto oficial; não usar título genérico como substituto"
+      },
+      {
+        "source_field": "valorTotalEstimado",
+        "snapshot_field": null,
+        "meaning": "Valor estimado em BRL; não é homologado, contratado, empenhado ou pago"
+      }
+    ],
+    "identifier_derivation": "CNPJ do identificador: 14 dígitos iniciais; preservar zeros. URL oficial de ficha e JSON derivada somente de número sintaticamente válido; validar resposta separadamente. Não inventar nome do órgão."
+  },
+  "agent_rules": [
+    "Consultar capabilities antes de escolher recurso; não repetir por página desnecessariamente.",
+    "Usar catálogo público quando bastar; consulta Worker só com autorização e credencial gerida fora do chat.",
+    "Não confundir snapshot com fonte viva, descoberta com indexação, hash com autenticidade ou regularidade.",
+    "Citar URL oficial específica quando conferida, data de observação, identificador e limite de cobertura.",
+    "Campo ausente/null é NÃO DETERMINADO; não substituir por zero, false, vazio ou inferência.",
+    "Distinguir valor estimado, homologado, contratado e pago; os últimos três não estão comprovados pelo snapshot.",
+    "Evitar coleta de dados pessoais, tokens ou identificadores de clientes; não expor logs privados.",
+    "Não atribuir intenção/comprovação de irregularidade a registro de contratação.",
+    "Respeitar quotas, timeout, deduplicação e bloqueios; não contornar autenticação.",
+    "Não afirmar que a API suporta MCP ou coleta externa até implantação e teste."
+  ],
+  "snapshot_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Snapshot público Surface Live — perfil observado CP049",
+    "type": "object",
+    "required": [
+      "apis",
+      "evidence",
+      "procurements"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "apis": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/apis"
+        }
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "procurements": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/procurements"
+        }
+      }
+    },
+    "$defs": {
+      "apis": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Identificador da entidade no recurso; preservar como texto. Identidade composta por recurso + id.",
+            "type": "string"
+          },
+          "title": {
+            "description": "Título descritivo; título genérico não equivale ao objeto oficial.",
+            "type": "string"
+          },
+          "scope": {
+            "description": "Recorte territorial ou institucional; não confundir com permissão de acesso.",
+            "type": "string"
+          },
+          "topic": {
+            "description": "Tema de classificação; não prova conteúdo integral.",
+            "type": "string"
+          },
+          "state": {
+            "description": "Estado documental de acesso ou validação, específico de cada recurso.",
+            "type": "string"
+          },
+          "source_url": {
+            "description": "Referência à fonte; pode ser página geral ou caminho relativo do Observatório, não necessariamente ficha específica.",
+            "type": "string"
+          },
+          "limits": {
+            "description": "Limitações identificadas e ressalvas epistemológicas; apresentar junto ao resultado.",
+            "type": "string"
+          },
+          "access": {
+            "description": "Forma declarada de acesso à fonte; não certifica autenticação nem disponibilidade.",
+            "type": "string"
+          },
+          "documentation_url": {
+            "description": "Documentação externa identificada no catálogo.",
+            "type": "string"
+          },
+          "endpoint_reference": {
+            "description": "URL de referência da API; null = não determinada; não é autorização de acesso.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "checked_at": {
+            "description": "Data do último levantamento documental.",
+            "type": "string",
+            "format": "date"
+          },
+          "live_verified": {
+            "description": "Teste ao vivo da fonte realizado até checked_at, não monitoramento contínuo.",
+            "type": "boolean"
+          },
+          "adapter": {
+            "description": "Nome do adaptador identificado; null = sem adaptador indicado.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sample": {
+            "$ref": "#/$defs/sample"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "scope",
+          "topic",
+          "state",
+          "source_url",
+          "limits",
+          "access",
+          "documentation_url",
+          "endpoint_reference",
+          "checked_at",
+          "live_verified",
+          "adapter"
+        ],
+        "additionalProperties": false
+      },
+      "sample": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "description": "Identificador da fonte",
+            "type": "string"
+          },
+          "query_url": {
+            "description": "URL da consulta original observada",
+            "type": "string"
+          },
+          "observed_on": {
+            "description": "Data de coleta",
+            "type": "string",
+            "format": "date"
+          },
+          "http_status": {
+            "description": "Código HTTP observado",
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599
+          },
+          "raw_bytes": {
+            "description": "Tamanho bruto da resposta em bytes",
+            "type": "integer",
+            "minimum": 0
+          },
+          "raw_sha256": {
+            "description": "Hash SHA-256 do conteúdo bruto da resposta, não de cada item individual",
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "reported_total": {
+            "description": "Total declarado pela fonte para a consulta",
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "description": "Página coletada, conforme fonte",
+            "type": "integer",
+            "minimum": 1
+          },
+          "returned": {
+            "description": "Quantidade efetivamente retornada",
+            "type": "integer",
+            "minimum": 0
+          },
+          "scope": {
+            "description": "Recorte exato da coleta",
+            "type": "string"
+          },
+          "epistemic_status": {
+            "description": "O que a coleta comprova e o que não comprova",
+            "type": "string"
+          },
+          "privacy": {
+            "description": "Limites de exposição da amostra",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "query_url",
+          "observed_on",
+          "http_status",
+          "raw_bytes",
+          "raw_sha256",
+          "reported_total",
+          "page",
+          "returned",
+          "scope",
+          "epistemic_status",
+          "privacy"
+        ],
+        "additionalProperties": false
+      },
+      "evidence": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Identificador da entidade no recurso; preservar como texto. Identidade composta por recurso + id.",
+            "type": "string"
+          },
+          "title": {
+            "description": "Título descritivo; título genérico não equivale ao objeto oficial.",
+            "type": "string"
+          },
+          "scope": {
+            "description": "Recorte territorial ou institucional; não confundir com permissão de acesso.",
+            "type": "string"
+          },
+          "topic": {
+            "description": "Tema de classificação; não prova conteúdo integral.",
+            "type": "string"
+          },
+          "state": {
+            "description": "Estado documental de acesso ou validação, específico de cada recurso.",
+            "type": "string"
+          },
+          "source_url": {
+            "description": "Referência à fonte; pode ser página geral ou caminho relativo do Observatório, não necessariamente ficha específica.",
+            "type": "string"
+          },
+          "limits": {
+            "description": "Limitações identificadas e ressalvas epistemológicas; apresentar junto ao resultado.",
+            "type": "string"
+          },
+          "date": {
+            "description": "Data do registro de evidência",
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "scope",
+          "topic",
+          "state",
+          "source_url",
+          "limits",
+          "date"
+        ],
+        "additionalProperties": false
+      },
+      "procurements": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Número de controle PNCP completo; conservar zeros à esquerda e ano.",
+            "type": "string",
+            "pattern": "^[0-9]{14}-1-[0-9]+/[0-9]{4}$"
+          },
+          "title": {
+            "description": "Título descritivo; título genérico não equivale ao objeto oficial.",
+            "type": "string"
+          },
+          "scope": {
+            "description": "Recorte territorial ou institucional; não confundir com permissão de acesso.",
+            "type": "string"
+          },
+          "topic": {
+            "description": "Tema de classificação; não prova conteúdo integral.",
+            "type": "string"
+          },
+          "state": {
+            "description": "Estado documental de acesso ou validação, específico de cada recurso.",
+            "type": "string"
+          },
+          "source_url": {
+            "description": "Referência à fonte; pode ser página geral ou caminho relativo do Observatório, não necessariamente ficha específica.",
+            "type": "string"
+          },
+          "limits": {
+            "description": "Limitações identificadas e ressalvas epistemológicas; apresentar junto ao resultado.",
+            "type": "string"
+          },
+          "publication_date": {
+            "description": "Data de publicação no PNCP; não equivale à assinatura ou execução",
+            "type": "string",
+            "format": "date"
+          },
+          "municipality_ibge": {
+            "description": "Código IBGE do município, sete dígitos, como texto.",
+            "type": "string",
+            "pattern": "^[0-9]{7}$"
+          },
+          "raw_sha256": {
+            "description": "Referência à resposta bruta da coleta; pode ser igual para vários registros e não é hash individual.",
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "scope",
+          "topic",
+          "state",
+          "source_url",
+          "limits",
+          "publication_date",
+          "municipality_ibge",
+          "raw_sha256"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "sources": [
+    {
+      "path": "api/surface/openapi-live.json",
+      "ref": "feat/surface-saas-pilot",
+      "blob_sha": "ff63669a6241ad0478444ac866b2eac88542391f"
+    },
+    {
+      "path": "deploy/cloudflare/worker.mjs",
+      "ref": "feat/surface-saas-pilot",
+      "blob_sha": "04a373ffea651e9e5016e56f63da53105ecb51b2"
+    },
+    {
+      "path": "surface.html",
+      "ref": "main",
+      "blob_sha": "23b3652b912c89bd0230fbd1d77d9829589251a0"
+    },
+    {
+      "path": "api/v1/records/OBS-PORTAL-001.json",
+      "ref": "ffc1798c1f6395531468c9dca6f1982b60686171",
+      "blob_sha": "eb465c5ba0a317d595857a3495a496fc2474c40c"
+    }
+  ]
+}

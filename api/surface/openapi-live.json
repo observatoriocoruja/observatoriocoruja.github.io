@@ -1,0 +1,95 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Surface Live API",
+    "version": "0.1.0-lab",
+    "description": "API somente leitura, BYOAI, para consulta autenticada de metadados públicos com proveniência."
+  },
+  "servers": [
+    {"url": "https://surface-live-lab-20261217.rafaeel147.workers.dev", "description": "Laboratório Cloudflare"}
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Verifica Worker e armazenamento",
+        "responses": {
+          "200": {"description": "Ambiente pronto", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Health"}}}},
+          "503": {"description": "Armazenamento indisponível"}
+        }
+      }
+    },
+    "/surface/v1/capabilities": {
+      "get": {
+        "operationId": "capabilities",
+        "summary": "Expõe recursos, modo BYOAI e limites",
+        "responses": {"200": {"description": "Contrato de capacidades", "content": {"application/json": {"schema": {"type": "object"}}}}}
+      }
+    },
+    "/surface/v1/query": {
+      "get": {
+        "operationId": "querySurface",
+        "summary": "Consulta o índice público reduzido",
+        "security": [{"bearerAuth": []}],
+        "parameters": [
+          {"name": "resource", "in": "query", "schema": {"type": "string", "enum": ["apis", "evidence", "procurements"], "default": "apis"}},
+          {"name": "q", "in": "query", "schema": {"type": "string", "maxLength": 160}},
+          {"name": "scope", "in": "query", "schema": {"type": "string", "maxLength": 160}},
+          {"name": "topic", "in": "query", "schema": {"type": "string", "maxLength": 160}},
+          {"name": "state", "in": "query", "schema": {"type": "string", "maxLength": 160}},
+          {"name": "source", "in": "query", "schema": {"type": "string", "maxLength": 160}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 25}},
+          {"name": "offset", "in": "query", "schema": {"type": "integer", "minimum": 0, "maximum": 10000, "default": 0}}
+        ],
+        "responses": {
+          "200": {"description": "Página de resultados com proveniência", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/QueryResponse"}}}},
+          "400": {"description": "Consulta inválida"},
+          "401": {"description": "Credencial inválida"},
+          "429": {"description": "Cota excedida"},
+          "503": {"description": "Armazenamento indisponível"}
+        }
+      }
+    },
+    "/surface/v1/usage": {
+      "get": {
+        "operationId": "getUsage",
+        "summary": "Consulta cotas do cliente",
+        "security": [{"bearerAuth": []}],
+        "responses": {
+          "200": {"description": "Uso corrente", "content": {"application/json": {"schema": {"type": "object"}}}},
+          "401": {"description": "Credencial inválida"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"bearerAuth": {"type": "http", "scheme": "bearer", "bearerFormat": "sfp_ token"}},
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "required": ["status", "mode", "request_id"],
+        "properties": {
+          "status": {"const": "ok"},
+          "mode": {"const": "closed_experiment"},
+          "request_id": {"type": "string", "format": "uuid"}
+        }
+      },
+      "QueryResponse": {
+        "type": "object",
+        "required": ["schema", "mode", "resource", "total", "items", "provenance", "usage", "request_id"],
+        "properties": {
+          "schema": {"const": "surface.query.v1"},
+          "mode": {"const": "closed_experiment"},
+          "resource": {"type": "string"},
+          "total": {"type": "integer", "minimum": 0},
+          "limit": {"type": "integer"},
+          "offset": {"type": "integer"},
+          "items": {"type": "array", "items": {"type": "object"}},
+          "provenance": {"type": "object"},
+          "usage": {"type": "object"},
+          "request_id": {"type": "string", "format": "uuid"}
+        }
+      }
+    }
+  }
+}
